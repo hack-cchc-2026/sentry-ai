@@ -10,3 +10,7 @@
 **Prueba de aceptación:** una foto autorizada, un GLB con escala conocida y dos puntos de control reservados; en iPhone Safari, navegar plano → vista de calle → antes/después sin login en modo demo. Comparar la superposición con las referencias, revisar en sombra y luz, probar sin cámara y no enviar la foto al servidor sin consentimiento. Mantener el modo de obra separado de las visualizaciones conceptuales.
 
 **Estado actual:** el MVP tiene un overlay de cámara local guiado por etiqueta QR y geometría ficticia. No tiene geocodificación, Street View integrado, reconstrucción fotogramétrica ni render realista de un terreno real.
+
+## Foto de referencia para el equipo
+
+[Crane y St Paul, Detroit, 2013](https://commons.wikimedia.org/wiki/File:Crane_and_St_Paul_Streets_Detroit_2013.jpg), University of Michigan School of Natural Resources, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). La calzada, el cruce y la solera aportan líneas de perspectiva; la zona verde deja espacio visual para probar una masa 3D. Es una foto histórica, no evidencia del estado actual, de un proyecto real ni de edificabilidad. Mantener atribución y marcar las modificaciones si se compone un render. [Ubicación de referencia en Google Maps](https://www.google.com/maps/search/?api=1&query=Crane+Street+and+St+Paul+Street%2C+Detroit%2C+MI), solo enlace, no fuente del render.
