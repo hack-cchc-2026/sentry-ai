@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-CL">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SENTRY-AI | Control en terreno</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--panel:#131e29;--line:#2a3a49;--text:#edf5f7;--muted:#a4b9c8;--teal:#84e7d2;--amber:#ffbf79}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:clamp(18px,4vw,56px)}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}.small,label{font:700 .73rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.brand{color:var(--teal)}.muted,small{color:var(--muted)}h1{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.055em;line-height:1.02;margin:20px 0 10px}h2{font-size:1.26rem;margin:0 0 12px}p{margin:0 0 12px}.intro{max-width:66ch;margin:30px 0 24px}.columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}.panel{padding:clamp(14px,2.2vw,25px);background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.top,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{justify-content:space-between}.badge{display:inline-block;padding:4px 9px;border-radius:4px;border:1px solid var(--line);color:var(--teal)}.warn{color:var(--amber)}button,select{font:inherit;color:var(--text);background:#1a2a38;border:1px solid #506879;border-radius:7px;padding:9px 12px;min-height:44px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--teal)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}button:disabled{opacity:.48;cursor:default}.primary{background:var(--teal);color:#081a1a;border-color:var(--teal);font-weight:750}svg{display:block;width:100%;height:auto;margin:12px 0 5px;background:#0e1722;border-radius:8px}.field{margin-bottom:12px}.field label{display:block;color:var(--muted);margin-bottom:6px}select{width:100%}.state{font-weight:750;margin:11px 0 4px}.case{border-left:3px solid var(--amber);padding:9px 0 9px 12px;margin-top:14px}.log{padding-left:23px;margin:10px 0 0}.log li{padding:5px 0}.log time{color:var(--teal);font:700 .78rem ui-monospace,monospace;margin-right:8px}footer{color:var(--muted);font-size:.84rem}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.steps span{border:1px solid var(--line);padding:6px 8px;border-radius:6px}summary{cursor:pointer}a{color:var(--teal)}[hidden]{display:none!important}@media(max-width:740px){.columns{grid-template-columns:1fr}.intro{margin:23px 0 19px}}
+</style></head>
+<body><main><header><span class="brand small">SENTRY-AI / OBRA</span><span class="badge small">Banco de pruebas · datos ficticios</span></header>
+<section class="intro"><p class="small muted">Control de ejecución / Pasillo E-02</p><h1>Antes de cerrar<br>el pasillo.</h1><p>Contrasta el trazado sanitario observado con la revisión aprobada. Si hay una desviación importante, el sistema abre un caso y le hace seguimiento hasta la revisión humana.</p></section>
+<div class="steps small" aria-label="Flujo"><span>01 Zona</span><span>02 Evidencia</span><span>03 Seguimiento</span><span>04 Cierre humano</span></div>
+<div class="columns"><section class="panel" aria-labelledby="spatial"><div class="top"><h2 id="spatial">Plano vs. evidencia</h2><span class="badge small" id="rev">R4 aprobada</span></div>
+<svg viewBox="0 0 560 330" role="img" aria-labelledby="drawingTitle drawingDesc">
+<title id="drawingTitle">Comparación esquemática en el pasillo E-02</title><desc id="drawingDesc">Modelo aprobado sin evidencia adjunta.</desc>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#243747" stroke-width="1"/></pattern></defs>
+<rect x="14" y="15" width="532" height="300" rx="10" fill="url(#grid)"/>
+<path d="M49 113 310 48 511 116 252 188Z" fill="#182b3a" stroke="#547288" stroke-width="2"/><path d="M49 113v81l203 71 259-74v-75M252 188v77M104 195l262-71M155 214l262-72" stroke="#496273" fill="none" stroke-width="2"/>
+<path id="approved" d="M98 150L201 185L404 131" fill="none" stroke="#84e7d2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="observed" hidden d="M105 170L204 205L410 150" fill="none" stroke="#ffbf79" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"/>
+<circle cx="492" cy="58" r="15" fill="#263b49" stroke="#7892a3"/><text x="492" y="63" fill="#edf5f7" text-anchor="middle" font-size="13" font-family="system-ui">E2</text>
+<text x="37" y="297" fill="#a4b9c8" font-size="13" font-family="monospace">ESQUEMA ILUSTRATIVO · NO A ESCALA</text>
+</svg>
+<p class="small"><span class="brand">━━ Modelo aprobado</span> <span class="warn">┄┄ Evidencia alineada</span></p>
+<details><summary>Ver criterios de la simulación</summary><p class="muted">Entradas sintéticas en milímetros. R5 cambia la referencia del modelo y obliga a un nuevo análisis. Umbral ficticio de 100 mm solo para este ejemplo; no es una tolerancia de construcción. La vista no procesa imágenes, IFC ni levantamientos reales.</p></details>
+</section>
+<section class="panel" aria-labelledby="work"><h2 id="work">Mesa de seguimiento</h2>
+<div class="field"><label for="sample">Evidencia simulada</label><select id="sample"><option value="offset">CAP-01 · Desplazamiento importante</option><option value="unregistered">CAP-02 · Sin referencias de alineación</option><option value="minor">CAP-03 · Desplazamiento menor</option></select></div>
+<div class="controls"><button id="compare" class="primary">Analizar evidencia</button><button id="publish">Simular revisión R5</button></div>
+<div id="result" role="status" aria-live="polite"><p class="state" id="state">Esperando evidencia</p><p class="muted" id="message">Seleccione una captura para iniciar.</p></div>
+<div class="case" id="caseBox" hidden><span class="small warn" id="caseLabel"></span><p id="caseDetail"></p>
+<div class="controls" id="actions"><button id="ack" disabled>Registrar acuse</button><button id="tick" disabled>Simular vencimiento</button><button id="proof" disabled>Adjuntar evidencia corregida</button><button id="close" disabled>Aprobar cierre de prueba</button></div>
+</div></section></div>
+<section class="panel"><div class="top"><h2>Bitácora</h2><button id="reset">Reiniciar demo</button></div><ol id="log" class="log"></ol></section>
+<footer>Prueba local con acciones simuladas. No envía mensajes ni autoriza trabajos. Sin IA ni servicios externos. El cierre solo representa el paso del revisor humano.</footer></main>
+<script id="logic">
+(function(root){
+ const SAMPLE=Object.freeze({
+   offset:{id:"CAP-01",registered:true,diffMm:180},
+   unregistered:{id:"CAP-02",registered:false,diffMm:null},
+   minor:{id:"CAP-03",registered:true,diffMm:35}
+ });
+ const make=()=>({revision:"R4",owner:"Coordinación de instalaciones",cases:{},events:[],active:null,view:null,status:"Esperando evidencia",message:"Seleccione una captura para iniciar."});
+ function run(s,event){
+  const key=s.active,item=key&&s.cases[key],add=(name)=>s.events.push(name);
+  switch(event.type){
+   case "compare":{
+    const cap=SAMPLE[event.sample]; if(!cap) return false;
+    if(!cap.registered){s.active=null;s.view=null;s.status="Revisión manual";s.message="Sin alineación verificable. No se calcula desplazamiento ni se declara conformidad.";add(cap.id+" · Derivación manual. Sin diagnóstico.");return true}
+    const id=s.revision+"/"+cap.id;
+    const offset=cap.diffMm-(s.revision==="R5"?25:0);
+    s.view={id:cap.id,offset};
+    if(offset<=100){s.active=null;s.status="Sin alerta por umbral";s.message=offset+" mm en la simulación. Esto no certifica conformidad.";add(cap.id+" · Sin alerta en el criterio de prueba.");return true}
+    s.active=id;
+    if(s.cases[id]){s.status="Caso existente";s.message="La captura repetida no crea un segundo caso.";return true}
+    s.cases[id]={id,revision:s.revision,owner:s.owner,status:"Pendiente de acuse",escalated:false,proof:false};
+    s.status="Desviación importante";s.message=offset+" mm en la captura simulada. Posible retrabajo antes del cierre de la partida.";add(id+" · Caso creado y asignado a "+s.owner+".");return true;
+   }
+   case "tick":
+    if(!item||item.status!=="Pendiente de acuse"||item.escalated) return false;
+    item.escalated=true;add(item.id+" · Venció el plazo simulado; escalado a Oficina Técnica.");return true;
+   case "ack":
+    if(!item||item.status!=="Pendiente de acuse") return false;
+    item.status="En revisión";add(item.id+" · Acuse del coordinador registrado.");return true;
+   case "proof":
+    if(!item||item.status!=="En revisión") return false;
+    item.proof=true;item.status="Pendiente de cierre humano";s.view={id:"CAP-CORREGIDA",offset:0};
+    s.status="Evidencia corregida";s.message="Captura ficticia adjunta. El caso sigue abierto hasta que revise Oficina Técnica.";add(item.id+" · Evidencia corregida adjunta; se solicita revisión humana.");return true;
+   case "close":
+    if(!item||item.status!=="Pendiente de cierre humano"||!item.proof||item.revision!==s.revision||event.role!=="Oficina Técnica") return false;
+    item.status="Cerrado por revisión humana";s.status=item.status;s.message="Cierre registrado en el ejercicio; no es autorización de obra.";add(item.id+" · Oficina Técnica aprobó el cierre de prueba.");return true;
+   case "publish":
+    if(s.revision==="R5") return false;
+    s.revision="R5";
+    for(const c of Object.values(s.cases)) if(c.status!=="Cerrado por revisión humana") c.status="Invalidado por nueva revisión";
+    s.active=null;s.view=null;s.status="R5 aprobada en la simulación";s.message="Los casos abiertos de R4 quedan invalidados. Analice evidencia otra vez.";add("R5 · Nueva revisión; se invalidan los análisis abiertos de R4.");return true;
+   default:return false;
+  }
+ }
+ root.Sentry={make,run};
+})(globalThis);
+</script>
+<script>
+const $=(id)=>document.getElementById(id);let s=Sentry.make();
+function render(){
+ const c=s.cases[s.active], v=s.view;
+ $("rev").textContent=s.revision+" aprobada";
+ $("state").textContent=s.status;$("message").textContent=s.message;
+ $("observed").style.display=v?"":"none";
+ $("observed").removeAttribute("hidden");
+ $("observed").setAttribute("d",!v||v.offset===0?"M98 150L201 185L404 131":v.offset<=100?"M100 154L202 189L406 135":v.offset<180?"M103 165L202 200L408 145":"M105 170L204 205L410 150");
+ $("drawingDesc").textContent=v?"Captura ficticia "+v.id+"; desplazamiento de prueba "+v.offset+" milímetros.":"Modelo aprobado sin evidencia alineada.";
+ $("caseBox").hidden=!c; $("caseLabel").textContent=c?"NC / "+c.id+" · "+c.status:"";
+ $("caseDetail").textContent=c?"Responsable: "+c.owner+(c.escalated?" · Escalado a Oficina Técnica":""):"";
+ $("ack").disabled=c?.status!=="Pendiente de acuse";
+ $("tick").disabled=c?.status!=="Pendiente de acuse"||c.escalated;
+ $("proof").disabled=c?.status!=="En revisión";
+ $("close").disabled=c?.status!=="Pendiente de cierre humano";
+ $("publish").disabled=s.revision==="R5";
+ const nodes=s.events.map((entry,i)=>{const li=document.createElement("li"), t=document.createElement("time");t.textContent=String(i+1).padStart(2,"0");li.append(t,document.createTextNode(entry));return li});
+ if(!nodes.length){const li=document.createElement("li");li.textContent="No hay eventos todavía.";nodes.push(li)}
+ $("log").replaceChildren(...nodes);
+}
+for(const [id,type] of [["compare","compare"],["publish","publish"],["ack","ack"],["tick","tick"],["proof","proof"],["close","close"]]){
+ $(id).onclick=()=>{Sentry.run(s,{type,sample:$("sample").value,role:id==="close"?"Oficina Técnica":undefined});render()}
+}
+$("reset").onclick=()=>{s=Sentry.make();$("sample").value="offset";render()};render();
+</script></body></html>
