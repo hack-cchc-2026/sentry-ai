@@ -1,0 +1,16 @@
+const { test } = require('node:test');
+const { strictEqual:eq } = require('node:assert');
+const { readFileSync } = require('node:fs');
+const vm = require('node:vm');
+const ctx = vm.createContext({});
+vm.runInContext(readFileSync(__dirname+'/index.html','utf8').split('<script id="logic">')[1].split('</script>')[0],ctx);
+const {make,run}=ctx.Sentry;
+const cases=s=>Object.values(s.cases);
+const compare=(s,sample='offset')=>run(s,{type:'compare',sample});
+const step=(s,type,role)=>run(s,{type,role});
+test('evidencia repetida no duplica caso ni alta',()=>{const s=make();compare(s);compare(s);eq(cases(s).length,1);eq(s.events.length,1)});
+test('sin alineación se deriva sin caso',()=>{const s=make();compare(s,'unregistered');eq(s.status,'Revisión manual');eq(cases(s).length,0);eq(s.view,null)});
+test('bajo umbral no certifica conformidad',()=>{const s=make();compare(s,'minor');eq(cases(s).length,0);eq(s.status,'Sin alerta por umbral')});
+test('escalamiento idempotente y acuse',()=>{const s=make();compare(s);eq(step(s,'tick'),true);eq(step(s,'tick'),false);eq(step(s,'ack'),true);eq(cases(s)[0].escalated,true)});
+test('cierre necesita acuse, evidencia y rol de revisor',()=>{const s=make();compare(s);eq(step(s,'close','Oficina Técnica'),false);step(s,'ack');eq(step(s,'close','Oficina Técnica'),false);step(s,'proof');eq(step(s,'close','Bodega'),false);eq(step(s,'close','Oficina Técnica'),true);eq(step(s,'close','Oficina Técnica'),false)});
+test('R5 invalida R4 abierto y recalcula, no cierra silenciosamente',()=>{const s=make();compare(s);step(s,'ack');step(s,'proof');step(s,'publish');eq(cases(s)[0].status,'Invalidado por nueva revisión');eq(step(s,'close','Oficina Técnica'),false);compare(s);eq(cases(s).length,2);eq(s.active,'R5/CAP-01')});
