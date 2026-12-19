@@ -12,14 +12,57 @@
 
 .revision{margin:11px 0 12px;padding:10px 12px;border:1px solid #eebd7070;border-radius:16px;background:#52372242;color:#ffdfa6;font-size:.79rem;line-height:1.42}.revision a{color:inherit}.capture-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0 4px}.capture-bar button{font-size:.75rem}.capture-alert{border-radius:14px;background:#372635;border:1px solid #deae8b70;padding:9px 10px;font-size:.79rem;color:#fff0ca;line-height:1.45}.capture-alert p{margin-top:4px}.share+.share{margin-left:9px}
 .seg button[aria-pressed=true]{background:#d7c5ff;color:#221735;border-color:#ecdeff;box-shadow:inset 0 1px #fffc,0 2px 8px #0005}
+
+/* Obra 3D · smoked glass controls on opaque reading surfaces */
+:root{--bg:#100f15;--panel:#1b1921;--line:#ffffff23;--text:#faf6f1;--muted:#ccc4d4;--accent:#e5d4f2;--gold:#f6d7a0;--danger:#ffc4b9;--green:#b0efd7;background:#100f15;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse 74% 470px at 46% -55px,#3b2c48 0%,#211a2d 49%,transparent 100%),#100f15}
+.wrap{padding-top:max(22px,env(safe-area-inset-top));max-width:1020px}.bar{margin-bottom:24px}
+.logo{font-size:.74rem;letter-spacing:.17em;font-weight:770}.logo i{height:30px;width:30px;border-radius:12px;background:linear-gradient(155deg,#f4e6fa,#c4a7dc 74%);box-shadow:inset 0 1px 1px #fff,0 5px 22px #b29ed03b}
+.tag{background:#272130;box-shadow:inset 0 1px #fff1;border-color:#b9a9cc44;color:#e0cfeb;text-transform:none;letter-spacing:.04em}
+h1{font-size:clamp(2.38rem,7.6vw,4.7rem);line-height:.99;letter-spacing:-.07em;font-weight:680}.eyebrow{margin-bottom:9px;font-weight:720;letter-spacing:.13em;color:#f0c98f}
+.site-context{margin-top:9px;color:#f6d7ab;font-size:.82rem}.intro{margin:8px 0 21px;color:#d0c8d7;font-size:.86rem;line-height:1.48}
+.layout{gap:14px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.panel{border-radius:29px;background:#1b1921;box-shadow:inset 0 1px #ffffff1a,0 22px 45px #0605095a;border-color:#ffffff22}
+.scene{padding:0;border-radius:inherit}.toolbar{justify-content:flex-start;padding:12px 13px 11px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:min(100%,340px);padding:4px;background:#16131df0;border-color:#af9db341;box-shadow:inset 0 1px #ffffff13,0 5px 17px #02010544}
+.seg button,.az button,.camera-controls button,.capture-bar button,.actions button{min-height:44px;border-radius:999px;transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.seg button{padding-inline:8px;font-size:.81rem;color:#e5d9eb}
+.seg button[aria-pressed="true"]{background:linear-gradient(165deg,#f4e8fc,#c7aedc 62%,#b198c8);color:#221631;border-color:#f1dafe;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 4px #6347803d,0 3px 10px #03010678}
+.seg button[aria-pressed="false"]:hover{background:#32293f;border-color:#c7afd066}
+.art{margin:0;border:0;border-radius:23px;background:radial-gradient(ellipse at 52% 51%,#382b49,#1d1929 62%,#15131d 94%);box-shadow:inset 0 1px #fff2,inset 0 -1px #fff1}.art svg{aspect-ratio:1.46;min-height:235px}
+.art.camera-preview-on{background:#101014}.art.camera-preview-on:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#110d1db3,transparent 30%,transparent 70%,#0c0818a0);border-radius:inherit}
+.art .az{position:absolute;right:9px;bottom:9px;z-index:3;gap:3px;border-radius:999px;padding:3px;background:linear-gradient(155deg,#ffffff1f,#ffffff06),#1d1727e8;border:1px solid #e4ccf340;box-shadow:inset 0 1px #fff3,0 5px 17px #07050bac}
+.az button{width:44px;padding:0;background:transparent;border:1px solid transparent;box-shadow:none;color:#f8ebff;font-size:1.12rem}.az button:hover{background:#ffffff1e;border-color:#ffffff42}
+.az output{width:3ch;font-variant-numeric:tabular-nums;padding-right:4px;color:#e8d7ef;text-align:center;font-size:.68rem}
+.camera-controls{margin:0;padding:10px 13px 0;align-items:flex-start}
+.camera-controls button,.capture-bar button,.actions .secondary{background:linear-gradient(158deg,#ffffff1f,#ffffff04 55%),#27222d;border-color:#e4ccf43d;box-shadow:inset 0 1px #fff3,0 3px 9px #100b1863;color:#f6eff9;padding-inline:14px}
+.camera-controls button[aria-pressed="true"]{background:#ead6f6;color:#281b36;border-color:#f5e7ff}.camera-controls .camera-status{align-self:center;color:#e7ddec;min-width:0}
+.legend{padding:9px 13px 12px;gap:5px 13px;color:#e0d6e8}.legend span:before{width:8px;height:8px}
+.timeline{padding:11px 13px 13px;background:#14121c;border-color:#ffffff20}.timeline-head output{color:#f2dcf7;text-align:right}.timeline-head label{color:#f6f1fb}
+.timeline input{min-height:44px;margin:0}.timeline-foot,.material{color:#c8bfd2}.progress{border-color:#ffffff24;background:#1f1b25}.metric{padding:12px 13px;color:#d3c7da}.metric+.metric{border-color:#ffffff20}.metric b{font-size:1.52rem;line-height:1.07;color:#f8f1fe}.metric:last-child b{color:#f8d49d}
+.side{padding:15px}.side h2{font-size:1.5rem;line-height:1.14;font-weight:720}.side .label{color:#f0c98f}.copy{color:#d7cddd}
+.issue{border-radius:15px;min-height:50px;background:#23202b;border-color:#fff2;box-shadow:inset 0 1px #fff1}
+.issue[aria-pressed=true]{background:linear-gradient(160deg,#443551,#30243d);border-color:#c0a4db88;color:#fff6ff;box-shadow:inset 0 1px #fff2}
+.detail{background:#15121d;border-color:#ffffff26;padding:12px;border-radius:18px}
+.actions .primary{background:linear-gradient(159deg,#f6e5ca,#e2bd86 63%,#bd9259);color:#24190e;border-color:#f9ddb5;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #6d401c47,0 5px 12px #0b06156e;font-weight:760;padding-inline:15px}
+.revision,.capture-alert,.sentry-camera-alert{background:#32261d;color:#fff0d7;border-color:#dea96caa;box-shadow:none}.revision a{color:#fff2d8;text-underline-offset:3px}.capture-alert strong{color:#ffdda6}.state{color:#ebd8f0}
+.about{line-height:1.54}.share,.about summary{color:#eddaff;text-underline-offset:3px}.share{display:inline-flex;align-items:center;min-height:44px}.about summary{min-height:44px}
+.az button:active,.seg button:active,.camera-controls button:active,.capture-bar button:active,.actions button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #f9d498;outline-offset:3px}
+@supports (backdrop-filter:blur(14px)){.seg{background:#191421c7;backdrop-filter:blur(15px) saturate(126%)}.art .az{background:linear-gradient(155deg,#ffffff1f,#ffffff06),#1d1727bb;backdrop-filter:blur(15px) saturate(132%)}}
+@media(max-width:720px){.wrap{padding-top:max(15px,env(safe-area-inset-top))}.bar{margin-bottom:17px}.intro{margin-bottom:15px}.layout{grid-template-columns:1fr;gap:12px}.art svg{aspect-ratio:1.28;min-height:0}.art .az{right:7px;bottom:7px}.camera-controls,.legend{padding-left:12px;padding-right:12px}}
+@media(max-width:350px){.seg button{font-size:.76rem}.metric{padding-inline:9px}.side{padding:12px}.art .az{right:5px;bottom:5px;padding:2px}.az output{display:none}.timeline{padding-inline:11px}.logo{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.az button,.seg button,.camera-controls button,.capture-bar button,.actions button{transition:none}.az button:active,.seg button:active,.camera-controls button:active,.capture-bar button:active,.actions button:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){.seg,.art .az{backdrop-filter:none;background:#231d2b}}
+@media(forced-colors:active){button[aria-pressed="true"]{outline:2px solid Highlight}.revision,.capture-alert,.sentry-camera-alert{border:1px solid Highlight}}
+
 </style></head>
 <body><main class="wrap"><header class="bar"><div class="logo"><i aria-hidden="true">◈</i> SENTRY AI</div><span class="tag">Demo · Obra</span></header>
 <span class="label eyebrow">Control de terreno</span><h1>Avance de obra</h1><p class="site-context" id="site-context">Torre A · Obra ficticia</p><p class="intro">Compara el plan con el avance observado. Prioriza la brecha que puede detener a la próxima cuadrilla.</p>
 <p id="revision-alert" class="revision" role="status" hidden></p>
 <div class="layout"><section class="panel" aria-label="Modelo y avance de obra"><div class="scene">
 <div class="toolbar"><div role="group" aria-label="Vista del modelo" class="seg"><button data-mode="compare" aria-pressed="true">Comparar</button><button data-mode="plan" aria-pressed="false">Plan</button><button data-mode="actual" aria-pressed="false">Observado</button></div>
-<div role="group" aria-label="Rotar modelo" class="az"><button type="button" id="left" aria-label="Girar a la izquierda">↶</button><button type="button" id="right" aria-label="Girar a la derecha">↷</button><output id="turn" aria-hidden="true"></output></div></div>
-<div class="art" id="scene" data-camera-stage><svg id="model" data-camera-surface viewBox="0 0 420 270" role="img" aria-label="Modelo 3D interactivo del edificio ficticio"></svg></div>
+</div>
+<div class="art" id="scene" data-camera-stage><svg id="model" data-camera-surface viewBox="0 0 420 270" role="img" aria-label="Modelo 3D interactivo del edificio ficticio"></svg><div role="group" aria-label="Rotar modelo" class="az"><button type="button" id="left" aria-label="Girar a la izquierda">↶</button><button type="button" id="right" aria-label="Girar a la derecha">↷</button><output id="turn" aria-hidden="true"></output></div></div>
 <div class="camera-controls"><button type="button" data-camera-toggle aria-pressed="false">▣ <span data-camera-label>Ver sobre la cámara</span></button><p class="camera-status" role="status" data-camera-status></p></div>
 <div class="legend" aria-label="Leyenda"><span style="--dot:#ba9dff">Observado</span><span style="--dot:#98a3d3">Plan pendiente</span><span style="--dot:#ffcb75">Zona elegida</span></div>
 <div class="timeline"><div class="timeline-head"><label for="stage">Etapa constructiva</label><output id="phase" for="stage"></output></div><input id="stage" type="range" min="0" max="6" value="3" step="1" aria-describedby="material"><div class="timeline-foot"><span>Excavación</span><span>Cubierta y terminaciones</span></div><p class="material" id="material"></p></div></div><div class="progress"><div class="metric">Plan ponderado<b id="plan"></b></div><div class="metric">Observado<b id="actual"></b></div><div class="metric">Brecha<b id="total"></b></div></div></section>
