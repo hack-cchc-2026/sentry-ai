@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "SENTRY Estudio",
+    "slug": "sentry-estudio-obra",
+    "version": "2.0.0",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "dark",
+    "orientation": "default",
+    "ios": { "supportsTablet": true },
+    "android": { "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.CAMERA", "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"] }
+  }
+}

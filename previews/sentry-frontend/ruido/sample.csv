@@ -1,0 +1,4 @@
+timestamp_utc,point_id,duration_s,laeq_dba,lafmax_dba,lcpeak_dbc,activity
+2026-12-19T13:00:00Z,PR-01,30,62,65,72,"Antes, sin corte"
+2026-12-19T13:00:30Z,PR-01,60,83,89,95,Corte de prueba
+2026-12-19T13:01:30Z,PR-01,60,70,75,,Después de probar barrera

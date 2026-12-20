@@ -1,0 +1,50 @@
+<section hidden id="qr">
+ <div id="networkError" hidden role="alert"></div>
+ <div id="station" hidden>
+  <div class="shareCard">
+   <div class="square">
+    <img id="poster" src="Conjunto.jpg" alt="Maqueta completa de Costanera Center">
+    <img id="code" hidden alt="Escanea una vez para vincular este estudio">
+   </div>
+   <div>
+    <small class="kicker">Costanera Center &nbsp; / &nbsp; Sesión privada</small>
+    <h1>Ver en otro equipo</h1>
+    <div id="inactive">
+     <p id="beginHint">Comparte la maqueta durante una hora. Cada dispositivo necesita tu autorización.</p>
+     <button class="load" id="startShare">Generar QR</button>
+    </div>
+    <div id="sharing" hidden>
+     <p>Escanea con la cámara del teléfono. Compara las seis cifras antes de dar acceso.</p>
+     <output id="connection" aria-live="polite"></output>
+     <div id="pending"></div>
+     <label id="shareToggle"><input type="checkbox" id="broadcast"> Mostrar mis cambios 3D en vivo</label>
+     <p class="fine">Se guarda la forma y el vidrio de la variante activa. La realidad aumentada usa la maqueta original.</p>
+     <div class="row"><button id="editNow" class="load" data-panel="modelo">Editar en 3D</button><button id="endShare" class="ghost">Cerrar acceso</button></div>
+     <details><summary>Conectar sin cámara</summary>
+      <p>En el otro equipo, abre SENTRY → Ver en móvil o RA. Escribe el código del estudio y compara las seis cifras.</p>
+      <b id="roomCode"></b><span id="address"></span>
+     </details>
+    </div>
+    <button id="restoreDraft" hidden class="ghost">Recuperar última variante</button>
+    <p id="shareError" role="alert"></p>
+   </div>
+  </div>
+ </div>
+ <div id="pairing" hidden>
+  <small class="kicker">SENTRY &nbsp; / &nbsp; Vincular dispositivo</small>
+  <h1 id="pairTitle">Conectando al estudio…</h1>
+  <output id="digits"></output>
+  <p id="pairInfo">Deja esta ventana abierta mientras se establece la conexión.</p>
+  <button id="retry" hidden class="load">Probar con otro código</button>
+ </div>
+ <div id="remoteBar" hidden>
+   <span id="peer"></span>
+   <button class="linked ghost" data-panel="equipo" hidden>Obra compartida</button>
+   <button class="ghost" data-panel="cuenta">Cuenta</button>
+ </div>
+ <form id="direct" hidden>
+   <label for="manualRoom">Código del estudio</label>
+   <div class="row"><input id="manualRoom" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="XXXX XXXX XXXX" required><button class="ghost">Vincular</button></div>
+ </form>
+ <!--portable-->
+</section>

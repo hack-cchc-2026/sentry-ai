@@ -1,0 +1,1 @@
+Vista local de revisión basada en la demo Torre A del equipo, con el parche local de etapa/orbita y una capa visual para SENTRY. Conserva los datos ficticios y no modifica ni publica en el repositorio del equipo o en Torre A. Los QR existentes apuntan a la demo pública original. jsQR conserva su aviso de licencia adjunto. No presentar la simulación como evidencia de obra real.

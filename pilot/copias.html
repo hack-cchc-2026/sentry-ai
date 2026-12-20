@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planos QR</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101011;color:#f4f3ef;font:15px/1.5 system-ui}main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,52px)}small,summary,label{color:#dbbf90}small{letter-spacing:.12em}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;margin:8px 0 20px}p{color:#bdbdc2}button,select,.file{font:inherit;color:inherit;background:#222225;border:1px solid #414144;border-radius:10px;padding:11px;cursor:pointer;max-width:100%}button:disabled{opacity:.6}button.primary{background:#e7c793;color:#191718;font-weight:600}header{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}select{flex:1;min-width:min(100%,250px)}article{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}#drawing{overflow:auto;border:1px solid #39393a;border-radius:14px;background:#202022}img{display:block;width:100%;cursor:zoom-in}img.zoom{width:240%;cursor:zoom-out}section{align-self:center}h2{margin:0;font-size:23px}strong{color:#edce9e}details{padding:18px 0;border-top:1px solid #363637}summary{cursor:pointer}#more{margin-top:28px}li{padding:7px 0}ul{padding-left:17px}#msg{color:#ffcd9d}input{max-width:100%}@media(max-width:760px){article{grid-template-columns:1fr;gap:15px}header>*{font-size:14px!important}select{flex-basis:100%}}
+</style><main>
+<small>ARCHIVO DE ENSAYO · DATOS FICTICIOS</small><h1>Revisar un plano</h1>
+<header><select id="copies" aria-label="Copia de plano"></select><label class="file">Leer foto QR<input hidden type="file" accept="image/*" id="photo"></label><button id="reload">Actualizar</button></header>
+<div role="status" id="msg"></div><article hidden id="sheet"><div id="drawing"><img id="plan" alt="Vista del DXF. Pulsa para ampliar"></div><section><small id="site"></small><h2 id="title"></h2><p id="info"></p><strong id="state"></strong><p id="stamp"></p><button id="ack">Registrar acuse</button> <button class="primary" id="latest">Ver vigente</button></section></article>
+<div id="more"></div><details><summary>Barcelona · Estaciones de ruido</summary><p>Ajuntament de Barcelona / Sentilo Connecta BCN · Inventario abierto independiente de las obras. Sin conexión en vivo.</p><ul id="bcn"></ul></details>
+<p>Este archivo es independiente de Norte y Torre A. Un acuse deja constancia de lectura y mantiene la pausa. La vista DXF es orientativa.</p></main>
+<script src="/studio/avance/jsqr.min.js"></script><script>
+const $=id=>document.getElementById(id), sel=$('copies')
+let current,sequence=0,url
+async function api(action,extra={}){
+ const r=await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})})
+ if(r.status===410)return {state:'revoked'}
+ if(!r.ok)throw Error(r.status===403?'Acceso o QR no válido.': 'No se pudo actualizar. Intenta otra vez.')
+ return r.json()
+}
+function list(parent,values){parent.replaceChildren(...values.map(v=>{let li=document.createElement('li');li.textContent=v;return li}))}
+function details(label,values){
+ const box=document.createElement('details'),s=document.createElement('summary'),ul=document.createElement('ul')
+ s.textContent=label;box.append(s,ul);list(ul,values);$('more').append(box)
+}
+function clear(){
+ $('sheet').style.display='none';$('more').replaceChildren();$('msg').textContent='Consultando…';current=null
+ if(url)URL.revokeObjectURL(url)
+}
+async function load(payload){
+ const n=++sequence;clear()
+ try{
+ const c=await api('copy',{copy:sel.value,payload})
+ if(n!==sequence)return
+ if(c.state==='revoked'){$('msg').textContent='Copia revocada · 410. Solicita una nueva copia.';return}
+ current=c;sel.value=c.id;$('msg').textContent='';$('sheet').style.display='grid'
+ $('site').textContent=c.site+' / '+c.plan+' · '+c.rev
+ $('title').textContent=c.title
+ $('info').textContent=c.current+' aprobada el '+c.approved+' por '+c.by+' · vigente desde '+c.effective
+ $('state').textContent=c.paused?'Copia obsoleta · En pausa · Usa '+c.current:'Vigente · '+c.current
+ $('stamp').textContent=c.receipt?'Acuse de '+c.receipt.join(' · ')+' UTC. La pausa sigue activa.':''
+ $('ack').hidden=!c.paused||!!c.receipt;$('latest').hidden=!c.paused
+ $('plan').className='';$('plan').src=url=URL.createObjectURL(new Blob([c.svg.replace(/stroke-width: [0-9.]+;/g,'stroke-width: 1300;')],{type:'image/svg+xml'}))
+ if(c.tasks.length)details('Avance · '+c.tasks.length+' actividades',c.tasks.map(([a,d,p,o])=>a+' · '+d+' · Plan '+p+' % / Observado '+o+' %'))
+ if(c.sound.length)details('Ruido · '+c.sound.length+' registros · Últimos 12',c.sound.sort((a,b)=>b[1].localeCompare(a[1])).slice(0,12).map(([a,d,v,q])=>a+' · '+d+' · '+(v?v+' dB(A)':'Sin lectura')+' · '+q))
+ }catch(e){if(n===sequence)$('msg').textContent=e.message}
+}
+$('plan').onclick=()=> $('plan').classList.toggle('zoom')
+$('ack').onclick=async()=>{const id=current.id;$('ack').disabled=true;try{await api('receipt',{copy:id});if(current?.id===id)await load()}catch(e){$('msg').textContent=e.message}finally{$('ack').disabled=false}}
+$('latest').onclick=()=>{sel.value=current.id.replace(/-R\d+-\d+$/,'-'+current.current+'-01');load()}
+sel.onchange=$('reload').onclick=()=>load()
+$('photo').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';sequence++;clear()
+ try{
+ if(f.size>16000000)throw Error()
+ const im=await createImageBitmap(f),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),k=Math.min(1,2000/Math.max(im.width,im.height))
+ canvas.width=im.width*k;canvas.height=im.height*k;ctx.drawImage(im,0,0,canvas.width,canvas.height);im.close()
+ const d=ctx.getImageData(0,0,canvas.width,canvas.height),qr=jsQR(d.data,d.width,d.height)
+ if(!qr?.data.startsWith('qr-obra://verify?'))throw Error()
+ await load(qr.data)
+ }catch{$('msg').textContent='No se pudo leer el QR de copia. Prueba con una foto más cercana.'}
+}
+clear()
+api('catalog').then(c=>{for(const id of c.ids)sel.add(new Option(id,id));list($('bcn'),c.stations.map(x=>x.join(' · ')));sel.value='CPY-CASA01-EL01-R3-01';load()}).catch(e=>$('msg').textContent=e.message)
+</script><script src="/link.js"></script><script>if(parent.location.hash==='#win32')addLinkButton()</script></html>

@@ -1,0 +1,12 @@
+{
+  "vigente": "R4", "propuesta": "R5",
+  "corte": "2026-05-01", "necesario": "2026-05-10",
+  "moneda": "CLP", "base": "neto sin IVA",
+  "inicial": 20000, "mano_obra": 2000, "costo_retrabajo": 0,
+  "elementos": [
+    {"id":"pieza-2", "material":"panel", "unidad":"ud", "antes":0, "después":4, "rehacer":0}
+  ],
+  "precios": {
+    "panel":{"unidad":"ud", "stock":2000, "compra":2000, "fecha":"2026-05-01", "pago":"2026-05-01"}
+  }
+}

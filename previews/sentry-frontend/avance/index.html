@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es-CL">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#11161d"><title>SENTRY AI · Control de obra</title>
+<link rel="stylesheet" href="camera.css"><style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#111018;--panel:#1b1924;--line:#ffffff20;--text:#f5f1ff;--muted:#b9b3cb;--accent:#d5c6ff;--gold:#ffd382;--danger:#ffb6aa;--green:#9ce7c6;--sheet:linear-gradient(140deg,#ffffff16,#ffffff04 60%);background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% 4%,#29213d,transparent 520px),var(--bg);min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--sheet),#262331;box-shadow:inset 0 1px 0 #fff2;padding:0 13px;font-weight:650}button:hover{border-color:#c7b5ff;font-weight:650}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #e8dcff;outline-offset:3px}button:active{transform:scale(.98)}button[aria-pressed=true]{background:#d7c5ff;color:#221735;border-color:#ecdeff;box-shadow:inset 0 1px #fffc,0 2px 8px #0005}.secondary{background:#22202b}.primary{background:linear-gradient(153deg,#f4e6ff,#c9adff 70%);color:#201632;border-color:#f3dcff;font-weight:750}.wrap{width:min(100%,940px);margin:auto;padding:max(17px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:19px}.logo{font-weight:840;letter-spacing:.12em;font-size:.86rem;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{height:25px;width:25px;display:grid;place-items:center;border-radius:9px;font-style:normal;font-size:.84rem;color:#221735;background:linear-gradient(135deg,#f5e6ff,#bda1ff);box-shadow:0 0 22px #c29cff50}.tag,.label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.tag{border:1px solid #ffffff28;border-radius:999px;background:#ffffff09;padding:6px 9px;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:clamp(2.35rem,7.3vw,4.35rem);letter-spacing:-.09em;line-height:.96}.intro{margin:12px 0 19px;max-width:47ch;color:var(--muted);font-size:.91rem;line-height:1.46}.label{color:var(--accent)}.eyebrow{display:block;margin-bottom:9px}.layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:13px;align-items:start}.panel{min-width:0;border:1px solid var(--line);border-radius:28px;background:var(--sheet),var(--panel);box-shadow:0 24px 55px #0a081442,inset 0 1px #ffffff17;overflow:hidden}.scene{position:relative;padding:12px;border-radius:27px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.seg{display:flex;align-items:center;gap:2px;border-radius:999px;background:#100e1a96;border:1px solid #ffffff18;padding:3px;backdrop-filter:blur(14px);max-width:100%}.seg button{border:1px solid transparent;background:transparent;box-shadow:none;font-size:.78rem;padding:0 9px;height:44px}.art{margin:8px 0 4px;background:radial-gradient(ellipse at 48% 43%,#2b2342,#14131d 78%);border-radius:22px;overflow:hidden;position:relative;border:1px solid #ffffff13}.art svg{width:100%;display:block;aspect-ratio:1.47;touch-action:pan-y;cursor:grab}.art svg:active{cursor:grabbing}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.72rem;color:var(--muted);padding:7px 3px}.legend span:before{content:"";display:inline-block;margin-right:4px;width:7px;height:7px;border-radius:50%;background:var(--dot)}.az{display:flex;align-items:center;gap:6px}.az button{padding:0;width:44px;font-size:1.05rem}.az output{width:2ch;font-size:.69rem;color:var(--muted)}.progress{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.metric{padding:11px;color:var(--muted);font-size:.74rem}.metric+.metric{border-left:1px solid var(--line)}.metric b{display:block;color:var(--text);font-size:1.42rem;font-variant-numeric:tabular-nums;margin-top:3px}.side{padding:13px}.side h2{font-size:1.43rem;letter-spacing:-.045em;margin:5px 0 5px}.copy{color:var(--muted);font-size:.82rem;line-height:1.39}.issues{display:grid;gap:6px;margin:11px 0}.issue{display:flex;gap:8px;justify-content:space-between;align-items:center;border-radius:15px;text-align:left;font-size:.82rem;background:#262232;min-height:50px}.issue[aria-pressed=true]{color:var(--text);background:#423454;border-color:#ad8db7}.issue .gap{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.gap.high{color:var(--danger)}.gap.review{color:var(--gold)}.gap.ok{color:var(--green)}.detail{border:1px solid #ffffff1a;padding:11px;background:#151321aa;border-radius:17px}.detail strong{font-size:.91rem}.detail p{margin-top:4px}.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.actions button{font-size:.77rem}.state{color:var(--accent);min-height:1.2em;margin-top:7px;font-size:.72rem}.about{font-size:.81rem;margin:12px 1px;color:var(--muted);line-height:1.48}.about summary{cursor:pointer;color:var(--accent);padding:8px 0}.about p+p{margin-top:8px}.gridline{stroke:#c8b8ff2a;stroke-width:.6px}.outline{stroke-linejoin:round;stroke-width:1.1;vector-effect:non-scaling-stroke}
+@media(max-width:720px){.layout{grid-template-columns:1fr;gap:10px}.bar{margin-bottom:16px}.intro{margin-bottom:14px}.side{padding:13px}.art svg{aspect-ratio:1.56}.metric{padding:9px}.wrap{max-width:530px}}
+@media(max-width:360px){.seg button{padding-inline:7px}.scene{padding:9px}.az button{width:40px}.az output{display:none}.logo{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}button:active{transform:none}}
+
+[hidden]{display:none!important}.site-context{margin-top:8px;color:var(--gold);font-weight:650;font-size:.83rem}.timeline{display:grid;gap:7px;padding:11px 10px 8px;border-top:1px solid #ffffff16}.timeline-head,.timeline-foot{display:flex;justify-content:space-between;align-items:center;gap:7px}.timeline-head label{font-size:.78rem;font-weight:700}.timeline-head output{font-size:.75rem;color:var(--accent);font-weight:740}.timeline input{width:100%;accent-color:#e5b875;height:28px;margin:0;cursor:pointer}.timeline-foot,.material,.camera-status{color:var(--muted);font-size:.7rem}.material{line-height:1.35}.camera-controls{display:flex;align-items:center;gap:7px;min-height:22px;margin-top:4px}.camera-controls button{font-size:.75rem}.camera-status{margin:0}.location-reset{color:var(--accent);font-size:.72rem;text-decoration-thickness:1px}.share{color:var(--accent);font-size:.76rem}.art[data-camera-active=true]{background:#0b0b10}
+
+.revision{margin:11px 0 12px;padding:10px 12px;border:1px solid #eebd7070;border-radius:16px;background:#52372242;color:#ffdfa6;font-size:.79rem;line-height:1.42}.revision a{color:inherit}.capture-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0 4px}.capture-bar button{font-size:.75rem}.capture-alert{border-radius:14px;background:#372635;border:1px solid #deae8b70;padding:9px 10px;font-size:.79rem;color:#fff0ca;line-height:1.45}.capture-alert p{margin-top:4px}.share+.share{margin-left:9px}
+.seg button[aria-pressed=true]{background:#d7c5ff;color:#221735;border-color:#ecdeff;box-shadow:inset 0 1px #fffc,0 2px 8px #0005}
+
+/* Obra 3D · smoked glass controls on opaque reading surfaces */
+:root{--bg:#100f15;--panel:#1b1921;--line:#ffffff23;--text:#faf6f1;--muted:#ccc4d4;--accent:#e5d4f2;--gold:#f6d7a0;--danger:#ffc4b9;--green:#b0efd7;background:#100f15;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse 74% 470px at 46% -55px,#3b2c48 0%,#211a2d 49%,transparent 100%),#100f15}
+.wrap{padding-top:max(22px,env(safe-area-inset-top));max-width:1020px}.bar{margin-bottom:24px}
+.logo{font-size:.74rem;letter-spacing:.17em;font-weight:770}.logo i{height:30px;width:30px;border-radius:12px;background:linear-gradient(155deg,#f4e6fa,#c4a7dc 74%);box-shadow:inset 0 1px 1px #fff,0 5px 22px #b29ed03b}
+.tag{background:#272130;box-shadow:inset 0 1px #fff1;border-color:#b9a9cc44;color:#e0cfeb;text-transform:none;letter-spacing:.04em}
+h1{font-size:clamp(2.38rem,7.6vw,4.7rem);line-height:.99;letter-spacing:-.07em;font-weight:680}.eyebrow{margin-bottom:9px;font-weight:720;letter-spacing:.13em;color:#f0c98f}
+.site-context{margin-top:9px;color:#f6d7ab;font-size:.82rem}.intro{margin:8px 0 21px;color:#d0c8d7;font-size:.86rem;line-height:1.48}
+.layout{gap:14px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.panel{border-radius:29px;background:#1b1921;box-shadow:inset 0 1px #ffffff1a,0 22px 45px #0605095a;border-color:#ffffff22}
+.scene{padding:0;border-radius:inherit}.toolbar{justify-content:flex-start;padding:12px 13px 11px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:min(100%,340px);padding:4px;background:#16131df0;border-color:#af9db341;box-shadow:inset 0 1px #ffffff13,0 5px 17px #02010544}
+.seg button,.az button,.camera-controls button,.capture-bar button,.actions button{min-height:44px;border-radius:999px;transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.seg button{padding-inline:8px;font-size:.81rem;color:#e5d9eb}
+.seg button[aria-pressed="true"]{background:linear-gradient(165deg,#f4e8fc,#c7aedc 62%,#b198c8);color:#221631;border-color:#f1dafe;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 4px #6347803d,0 3px 10px #03010678}
+.seg button[aria-pressed="false"]:hover{background:#32293f;border-color:#c7afd066}
+.art{margin:0;border:0;border-radius:23px;background:radial-gradient(ellipse at 52% 51%,#382b49,#1d1929 62%,#15131d 94%);box-shadow:inset 0 1px #fff2,inset 0 -1px #fff1}.art svg{aspect-ratio:1.46;min-height:235px}
+.art.camera-preview-on{background:#101014}.art.camera-preview-on:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#110d1db3,transparent 30%,transparent 70%,#0c0818a0);border-radius:inherit}
+.art .az{position:absolute;right:9px;bottom:9px;z-index:3;gap:3px;border-radius:999px;padding:3px;background:linear-gradient(155deg,#ffffff1f,#ffffff06),#1d1727e8;border:1px solid #e4ccf340;box-shadow:inset 0 1px #fff3,0 5px 17px #07050bac}
+.az button{width:44px;padding:0;background:transparent;border:1px solid transparent;box-shadow:none;color:#f8ebff;font-size:1.12rem}.az button:hover{background:#ffffff1e;border-color:#ffffff42}
+.az output{width:3ch;font-variant-numeric:tabular-nums;padding-right:4px;color:#e8d7ef;text-align:center;font-size:.68rem}
+.camera-controls{margin:0;padding:10px 13px 0;align-items:flex-start}
+.camera-controls button,.capture-bar button,.actions .secondary{background:linear-gradient(158deg,#ffffff1f,#ffffff04 55%),#27222d;border-color:#e4ccf43d;box-shadow:inset 0 1px #fff3,0 3px 9px #100b1863;color:#f6eff9;padding-inline:14px}
+.camera-controls button[aria-pressed="true"]{background:#ead6f6;color:#281b36;border-color:#f5e7ff}.camera-controls .camera-status{align-self:center;color:#e7ddec;min-width:0}
+.legend{padding:9px 13px 12px;gap:5px 13px;color:#e0d6e8}.legend span:before{width:8px;height:8px}
+.timeline{padding:11px 13px 13px;background:#14121c;border-color:#ffffff20}.timeline-head output{color:#f2dcf7;text-align:right}.timeline-head label{color:#f6f1fb}
+.timeline input{min-height:44px;margin:0}.timeline-foot,.material{color:#c8bfd2}.progress{border-color:#ffffff24;background:#1f1b25}.metric{padding:12px 13px;color:#d3c7da}.metric+.metric{border-color:#ffffff20}.metric b{font-size:1.52rem;line-height:1.07;color:#f8f1fe}.metric:last-child b{color:#f8d49d}
+.side{padding:15px}.side h2{font-size:1.5rem;line-height:1.14;font-weight:720}.side .label{color:#f0c98f}.copy{color:#d7cddd}
+.issue{border-radius:15px;min-height:50px;background:#23202b;border-color:#fff2;box-shadow:inset 0 1px #fff1}
+.issue[aria-pressed=true]{background:linear-gradient(160deg,#443551,#30243d);border-color:#c0a4db88;color:#fff6ff;box-shadow:inset 0 1px #fff2}
+.detail{background:#15121d;border-color:#ffffff26;padding:12px;border-radius:18px}
+.actions .primary{background:linear-gradient(159deg,#f6e5ca,#e2bd86 63%,#bd9259);color:#24190e;border-color:#f9ddb5;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #6d401c47,0 5px 12px #0b06156e;font-weight:760;padding-inline:15px}
+.revision,.capture-alert,.sentry-camera-alert{background:#32261d;color:#fff0d7;border-color:#dea96caa;box-shadow:none}.revision a{color:#fff2d8;text-underline-offset:3px}.capture-alert strong{color:#ffdda6}.state{color:#ebd8f0}
+.about{line-height:1.54}.share,.about summary{color:#eddaff;text-underline-offset:3px}.share{display:inline-flex;align-items:center;min-height:44px}.about summary{min-height:44px}
+.az button:active,.seg button:active,.camera-controls button:active,.capture-bar button:active,.actions button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #f9d498;outline-offset:3px}
+@supports (backdrop-filter:blur(14px)){.seg{background:#191421c7;backdrop-filter:blur(15px) saturate(126%)}.art .az{background:linear-gradient(155deg,#ffffff1f,#ffffff06),#1d1727bb;backdrop-filter:blur(15px) saturate(132%)}}
+@media(max-width:720px){.wrap{padding-top:max(15px,env(safe-area-inset-top))}.bar{margin-bottom:17px}.intro{margin-bottom:15px}.layout{grid-template-columns:1fr;gap:12px}.art svg{aspect-ratio:1.28;min-height:0}.art .az{right:7px;bottom:7px}.camera-controls,.legend{padding-left:12px;padding-right:12px}}
+@media(max-width:350px){.seg button{font-size:.76rem}.metric{padding-inline:9px}.side{padding:12px}.art .az{right:5px;bottom:5px;padding:2px}.az output{display:none}.timeline{padding-inline:11px}.logo{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.az button,.seg button,.camera-controls button,.capture-bar button,.actions button{transition:none}.az button:active,.seg button:active,.camera-controls button:active,.capture-bar button:active,.actions button:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){.seg,.art .az{backdrop-filter:none;background:#231d2b}}
+@media(forced-colors:active){button[aria-pressed="true"]{outline:2px solid Highlight}.revision,.capture-alert,.sentry-camera-alert{border:1px solid Highlight}}
+
+.az output{width:auto;min-width:4ch;padding-inline:3px} #stage{border-radius:999px}
+</style><link rel="stylesheet" href="sentry-theme.css"></head>
+<body><main class="wrap"><header class="bar"><a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="29" height="29"> SENTRY <span class="back-label">/ Inicio</span></a><span class="tag">Vista previa · Obra ficticia</span></header>
+<span class="label eyebrow">Control de terreno</span><h1>Avance de obra</h1><p class="site-context" id="site-context">Torre A · Obra ficticia</p><p class="intro">Compara el plan con el avance observado. Prioriza la brecha que puede detener a la próxima cuadrilla.</p>
+<p id="revision-alert" class="revision" role="status" hidden></p>
+<div class="layout"><section class="panel" aria-label="Modelo y avance de obra"><div class="scene">
+<div class="toolbar"><div role="group" aria-label="Vista del modelo" class="seg"><button data-mode="compare" aria-pressed="true">Comparar</button><button data-mode="plan" aria-pressed="false">Plan</button><button data-mode="actual" aria-pressed="false">Observado</button></div>
+</div>
+<div class="art" id="scene" data-camera-stage><svg id="model" data-camera-surface viewBox="0 0 420 270" role="img" aria-label="Modelo 3D interactivo del edificio ficticio"></svg><div role="group" aria-label="Rotar modelo" class="az"><button type="button" id="left" aria-label="Girar a la izquierda">↶</button><button type="button" id="right" aria-label="Girar a la derecha">↷</button><output id="turn" aria-hidden="true"></output></div></div>
+<div class="camera-controls"><button type="button" data-camera-toggle aria-pressed="false">▣ <span data-camera-label>Ver sobre la cámara</span></button><p class="camera-status" role="status" data-camera-status></p></div>
+<div class="legend" aria-label="Leyenda"><span style="--dot:#8cb9df">Observado</span><span style="--dot:#8998ad">Plan pendiente</span><span style="--dot:#ebbd72">Zona elegida</span></div>
+<div class="timeline"><div class="timeline-head"><label for="stage">Etapa constructiva</label><output id="phase" for="stage"></output></div><input id="stage" type="range" min="0" max="6" value="3" step="1" aria-describedby="material"><div class="timeline-foot"><span>Excavación</span><span>Cubierta y terminaciones</span></div><p class="material" id="material"></p></div></div><div class="progress"><div class="metric">Plan ponderado<b id="plan"></b></div><div class="metric">Observado<b id="actual"></b></div><div class="metric">Brecha<b id="total"></b></div></div></section>
+<section class="panel side" aria-label="Prioridades de inspección"><span class="label">Reglas de obra</span><h2>Qué revisar primero</h2><p class="copy">Brecha y calidad de la evidencia por nivel.</p><div class="capture-bar"><button type="button" id="capture">Simular captura</button></div><div id="capture-result" class="capture-alert" role="status" hidden></div><div class="issues" id="issues"></div><div class="detail" id="detail"><strong id="heading"></strong><p class="copy" id="reason"></p><p class="copy" id="evidence"></p><div class="actions"><button class="primary" id="assign">Asignar al capataz</button><button class="secondary" id="ack" hidden>Confirmar revisión</button><button class="secondary" id="undo" hidden>Deshacer</button></div><p class="state" id="state" role="status"></p></div></section></div>
+<p class="about"><a class="share" href="plan-qr.svg" download="SENTRY-AI-Torre-A.svg">Descargar QR · Torre A (R4)</a> <a class="share" href="plan-qr-r3.svg" download="SENTRY-AI-Torre-A-R3-prueba.svg">QR antiguo de prueba (R3)</a></p><details class="about"><summary>Cómo se calcula · Datos ficticios</summary><p>Cada nivel pesa según sus unidades planificadas. El avance general usa esas unidades como denominador. La brecha de un nivel es 100 × (plan al corte − observado) / total del nivel, limitada a cero para la prioridad. La prioridad es brecha × factor de impacto (1–3). Solo se marca una alerta cuando hay al menos 3 observaciones válidas y una brecha de 15 puntos porcentuales o más.</p><p>La observación queda fija al corte de hoy mientras el deslizador recorre la proyección. Los materiales son tramas visuales ficticias. El modelo no analiza fotos ni archivos BIM. Las tareas se simulan en esta pestaña: no se envían ni se guardan al recargar.</p></details>
+</main>
+<script src="camera.js" defer></script>
+<script>
+'use strict';
+const data=[
+ {id:'n1', name:'Nivel 01 · Fundaciones', task:'Revisión de fundaciones', units:12, plan:12, actual:12, observations:5, impact:3},
+ {id:'n2', name:'Nivel 02 · Estructura', task:'Verificar estructura antes de encofrado', units:12, plan:11, actual:10, observations:4, impact:2},
+ {id:'n3', name:'Nivel 03 · Instalaciones', task:'Verificar bandejas antes del cierre', units:12, plan:9, actual:4, observations:5, impact:3},
+ {id:'n4', name:'Nivel 04 · Tabiques', task:'Levantar evidencia adicional de tabiques', units:12, plan:6, actual:3, observations:1, impact:2},
+ {id:'n5', name:'Nivel 05 · Cubierta', task:'Verificar preparación de cubierta', units:12, plan:3, actual:2, observations:3, impact:1}
+];
+const percent=n=>Math.round(n)+'%';
+const gap=d=>100*(d.plan-d.actual)/d.units;
+const priority=d=>Math.max(0,gap(d))*d.impact;
+const fmt=n=>Math.round(n)+' pp';
+const category=d=>d.observations<3?'review':gap(d)>=15?'high':'ok';
+const ranked=[...data].sort((a,b)=>(category(b)==='high')-(category(a)==='high')||(category(b)==='review')-(category(a)==='review')||priority(b)-priority(a));
+const byId=id=>document.getElementById(id);
+
+const params=new URLSearchParams(location.search), planKey=params.get('plan'), revision=(params.get('rev')||'R4').toUpperCase();
+const district={'torre-a':'','torre-a-n1':'n1','torre-a-n2':'n2','torre-a-n3':'n3','torre-a-n4':'n4','torre-a-n5':'n5'};
+const locationLevel=Object.hasOwn(district,planKey)?district[planKey]:'';
+let selected=locationLevel||ranked[0].id, mode='compare', angle=-.58, drag=null, stage=3;
+if(locationLevel) byId('site-context').textContent='Torre A · '+data.find(d=>d.id===locationLevel).name+' · Plano ficticio';
+else if(planKey && !Object.hasOwn(district,planKey)) byId('site-context').textContent='Plano no encontrado · Mostrando Torre A (demo)';
+if(planKey&&Object.hasOwn(district,planKey)&&revision==='R3'){const note=byId('revision-alert');note.hidden=false;note.innerHTML='<strong>Plano R3 obsoleto.</strong> Revisión vigente: R4. Verifica con el capataz antes de continuar. <a href="?plan=torre-a&amp;rev=R4">Abrir plano vigente R4</a>';}
+const phases=[
+ {name:'01/07 · Excavación', hint:'Terreno excavado y trazado de fundaciones · proyección', max:0, amounts:[0,0,0,0,0]},
+ {name:'02/07 · Fundación', hint:'Hormigón: textura granular en los bloques · proyección', max:1, amounts:[12,0,0,0,0]},
+ {name:'03/07 · Estructura', hint:'Hormigón y acero: trama lineal en la estructura · proyección', max:2, amounts:[12,9,0,0,0]},
+ {name:'04/07 · Corte de hoy', hint:'Hormigón, acero y conducciones · compara con la observación ficticia del corte', max:5, amounts:[12,11,9,6,3]},
+ {name:'05/07 · Trazado interior', hint:'Conducciones lineales y primeras divisiones · proyección', max:5, amounts:[12,12,12,8,3]},
+ {name:'06/07 · Cerramientos', hint:'Mampostería con junta visible, cubierta en ejecución · proyección', max:5, amounts:[12,12,12,12,8]},
+ {name:'07/07 · Terminaciones', hint:'Cubierta con trama repetida y materiales finales · proyección', max:5, amounts:[12,12,12,12,12]},
+];
+const patterns=['concrete','steel','conduit','brick','roof'];
+const states=new Map();
+const sum=k=>data.reduce((n,d)=>n+d[k],0);
+byId('plan').textContent=percent(100*sum('plan')/sum('units'));
+byId('actual').textContent=percent(100*sum('actual')/sum('units'));
+byId('total').textContent=fmt(100*(sum('plan')-sum('actual'))/sum('units'));
+function renderList(){
+ byId('issues').innerHTML=ranked.map(d=>'<button type="button" class="issue" data-id="'+d.id+'" aria-pressed="'+(d.id===selected)+'"><span>'+d.name+'</span><span class="gap '+category(d)+'">'+(category(d)==='review'?'Evidencia baja':fmt(gap(d)))+'</span></button>').join('');
+}
+function renderDetail(){
+ const d=data.find(x=>x.id===selected), phase=states.get(d.id)||0, c=category(d);
+ byId('heading').textContent=d.task;
+ byId('reason').textContent=d.actual+' de '+d.plan+' unidades previstas al corte'+(c==='high'?'. Puede afectar a la siguiente cuadrilla.':c==='review'?'. No se confirma una desviación sin más evidencia.':'. Sin alerta por umbral.');
+ byId('evidence').textContent=d.observations+' observaciones válidas · impacto '+d.impact+'/3'+(c==='high'?' · prioridad '+Math.round(priority(d))+'/300':'');
+ byId('assign').textContent=c==='review'?'Pedir evidencia':'Asignar al capataz';
+ byId('assign').hidden=phase!==0; byId('ack').hidden=phase!==1; byId('undo').hidden=phase===0;
+ byId('state').textContent=phase===1?'Tarea simulada · pendiente de revisión':phase===2?'Revisión confirmada · simulación':'';
+}
+const pt=(x,y,z)=>{const u=x*Math.cos(angle)-y*Math.sin(angle),v=x*Math.sin(angle)+y*Math.cos(angle);return [210+u*24,220+v*11-z*23,v];};
+const polys=[];
+function poly(corners,fill,stroke,opacity=1,dash=''){
+ const points=corners.map(p=>pt(...p));
+ polys.push({depth:corners.reduce((a,p,i)=>a+points[i][2]+p[2]*.055,0)/corners.length,html:'<polygon class="outline" points="'+points.map(p=>p.slice(0,2).map(v=>v.toFixed(2)).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" opacity="'+opacity+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'});
+}
+function box(x,y,z,w,h,t,style){
+ const a=[x,y,z],b=[x+w,y,z],c=[x+w,y+h,z],d=[x,y+h,z],e=[x,y,z+t],f=[x+w,y,z+t],g=[x+w,y+h,z+t],i=[x,y+h,z+t];
+ const {top,side,edge,opacity=1,dash=''}=style;
+ poly([a,b,f,e],side,edge,opacity,dash);poly([b,c,g,f],side,edge,opacity,dash);poly([c,d,i,g],side,edge,opacity,dash);poly([d,a,e,i],side,edge,opacity,dash);poly([e,f,g,i],top,edge,opacity,dash);
+}
+const pointString=p=>pt(...p).slice(0,2).map(v=>v.toFixed(2)).join(',');
+function line(a,b){const [x1,y1]=pointString(a).split(','),[x2,y2]=pointString(b).split(',');return '<line class="gridline" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';}
+function renderModel(){
+ polys.length=0;let grid=''; const current=phases[stage]; byId('phase').value=current.name; byId('material').textContent=current.hint; byId('stage').setAttribute('aria-valuetext',current.name);
+ for(let i=-6;i<=6;i++) grid+=line([i,-6,-.10],[i,6,-.10])+line([-6,i,-.1],[6,i,-.1]);
+ box(-4.4,-3.45,-.05,8.8,6.9,.14,{top:'url(#earth)',side:'#202a32',edge:'#556773'});
+ if(stage===0&&mode!=='actual'){for(let i=0;i<3;i++)box(-3.15,-2.1+i*1.86,.10,6.35,.38,.10,{top:'#142028',side:'#34424c',edge:'#aa8676'});}
+ for(let floor=0;floor<(mode==='actual'||mode==='compare'?data.length:current.max);floor++){
+  const d=data[floor], active=d.id===selected, z=.18+floor*1.48;
+  box(-3.3,-2.65,z,6.6,5.3,.13,{top:active?'#857044':'#304254',side:active?'#6e5c39':'#25313d',edge:active?'#ffd183':'#5d7489',opacity:mode==='actual'?.8:.92});
+  const count=mode==='actual'?d.actual:mode==='plan'?current.amounts[floor]:Math.max(current.amounts[floor],d.actual);
+  for(let i=0;i<count;i++){
+   const col=i%4,row=Math.floor(i/4),done=i<d.actual, pending=mode==='compare'&&!done;
+   const style=pending?{top:'#38506a',side:'#26394d',edge:active?'#ffd183':'#a1b7ca',opacity:.52,dash:'3 2'}:active?{top:'#ffe1a3',side:'#a57948',edge:'#e3aa69'}:{top:mode==='plan'?'#a8c1d5':'#8cb9df',side:mode==='plan'?'#57778d':'#53798c',edge:'#b3d3eb'};
+   box(-3.09+col*1.56,-2.38+row*1.58,z+.15,1.15,1.15,.78,{...style,top:pending?style.top:'url(#'+patterns[floor]+(active?'-selected':'')+')'});
+  }
+ }
+ const defs='<defs><pattern id="earth" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#293542"/><path d="M0 10L6 7M3 1L11 5" stroke="#455460" stroke-width="1"/></pattern>'+patterns.map((id,i)=>[false,true].map(active=>'<pattern id="'+id+(active?'-selected':'')+'" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="'+(active?'#ddaa63':['#719db8','#8aabbf','#769cbc','#85a4b3','#738da8'][i])+'"/>'+['<path d="M2 2h1m3 3h1m-6 2h1" stroke="#334e66"/>','<path d="M-4 4L4 -4M0 8L8 0M4 12l8-8" stroke="#486579" opacity=".65"/>','<path d="M0 2H8M0 5H8" stroke="#3b546a" stroke-width="1.0"/>','<path d="M0 0H8M0 4H8M4 0V4M2 4V8" stroke="#46616f" opacity=".8"/>','<path d="M1 0V8M4 0V8M7 0V8" stroke="#43556d" opacity=".75"/>'][i]+'</pattern>').join('')).join('')+'</defs>';
+ byId('model').innerHTML=defs+'<title>Modelo 3D · '+data.find(x=>x.id===selected).name+'</title>'+grid+polys.sort((a,b)=>a.depth-b.depth).map(p=>p.html).join('');
+ byId('turn').textContent=((Math.round(angle*180/Math.PI)%360+360)%360)+'°';
+}
+function paint(){renderList();renderDetail();renderModel();}
+byId('issues').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;selected=b.dataset.id;paint();byId('issues').querySelector('[aria-pressed=true]').focus({preventScroll:true});});
+function pickMode(next){
+ // The only observed sample belongs to the current cut, not forecast stages.
+ mode=next;
+ if(mode!=='plan'&&stage!==3){stage=3;byId('stage').value='3'}
+ document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
+ renderModel();
+}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)pickMode(b.dataset.mode);});
+byId('capture').onclick=()=>{
+ const sample={planRevision:'R3', level:'n3'};
+ selected=sample.level;stage=3;mode='compare';
+ byId('stage').value='3';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ const zone=data.find(d=>d.id===sample.level), alert=byId('capture-result');
+ alert.hidden=false;alert.innerHTML='<strong>Discrepancia · '+fmt(gap(zone))+'</strong><p>Captura ficticia: etiqueta '+sample.planRevision+' y '+zone.actual+' de '+zone.plan+' unidades previstas. Usar el plano R4 y verificar las bandejas con el capataz antes del cierre. No es una validación de seguridad.</p>';paint();
+};
+byId('assign').onclick=()=>{states.set(selected,1);renderDetail();byId('ack').focus()};
+byId('ack').onclick=()=>{states.set(selected,2);renderDetail();byId('undo').focus()};
+byId('undo').onclick=()=>{states.delete(selected);renderDetail();byId('assign').focus()};
+byId('left').onclick=()=>{angle-=.32;renderModel()};byId('right').onclick=()=>{angle+=.32;renderModel()};
+const svg=byId('model');
+let orbitFrame=0;
+svg.addEventListener('pointerdown',e=>{
+ if(drag!==null||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ drag={id:e.pointerId,x:e.clientX};
+ svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ angle+=(e.clientX-drag.x)*.013;
+ drag.x=e.clientX;
+ if(!orbitFrame)orbitFrame=requestAnimationFrame(()=>{orbitFrame=0;renderModel()});
+});
+byId('stage').addEventListener('input',e=>{
+ stage=Number(e.target.value);
+ if(stage!==3&&mode!=='plan'){pickMode('plan');return}
+ renderModel();
+});
+for(const n of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(n,e=>{if(drag?.id===e.pointerId)drag=null});
+window.addEventListener('blur',()=>{drag=null});
+paint();
+</script></body></html>

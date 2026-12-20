@@ -1,0 +1,38 @@
+<section hidden id="qr">
+ <div id="networkError" hidden role="alert">Se perdió la conexión con el estudio. Comprueba que la ventana siga abierta y vuelve a conectar el dispositivo al mismo Wi-Fi.</div>
+ <div id="station" hidden>
+  <div class="shareCard">
+   <div class="square">
+    <img id="poster" src="Conjunto.jpg" alt="Maqueta completa de Costanera Center">
+    <img id="code" hidden alt="Código para conectar el teléfono a esta sesión">
+   </div>
+   <div>
+    <small class="kicker">Costanera Center &nbsp; / &nbsp; Red local</small>
+    <h1>Ver en el teléfono</h1>
+    <div id="inactive">
+     <p>Conecta los dos equipos al mismo Wi-Fi de confianza. Al iniciar, quien tenga el enlace en tu red podrá ver el archivo público y la maqueta.</p>
+     <button class="load" id="startShare">Generar QR</button>
+     <p class="fine">Tus planos y planillas quedan en este equipo. Puedes cerrar el acceso en cualquier momento.</p>
+    </div>
+    <div id="sharing" hidden>
+     <p>Escanea una vez con la cámara del teléfono. En Safari, toca <b>Colocar en mi espacio</b> para ver la maqueta original sobre una mesa.</p>
+     <output id="connection" aria-live="polite"></output>
+     <label id="shareToggle"><input type="checkbox" id="broadcast"> Mostrar mis cambios 3D en vivo</label>
+     <p class="fine">Se comparte solo la forma y el vidrio de la propuesta activa. La maqueta de realidad aumentada conserva la torre original de 300 m.</p>
+     <div class="row"><button id="editNow" class="load" data-panel="modelo">Editar en 3D</button><button id="endShare" class="ghost">Cerrar acceso</button></div>
+     <details><summary>Si la cámara no abre el enlace</summary><p class="fine">Introduce esta dirección en el teléfono. El enlace caduca al cerrar el acceso. Las redes de invitados pueden aislar los equipos.</p><span id="address"></span></details>
+    </div>
+    <p id="shareError" role="alert"></p>
+   </div>
+  </div>
+ </div>
+ <div id="portable" hidden>
+  <small class="kicker">Santiago de Chile &nbsp; / &nbsp; Maqueta</small>
+  <h1>Costanera Center</h1>
+  <a id="quicklook" rel="ar" href="Costanera.usdz" aria-label="Colocar en mi espacio"><img src="Conjunto.jpg" alt="Gran Torre Santiago con el Mapocho y los Andes"></a>
+  <p id="placeHelp">En Safari, elige <b>RA</b> y apunta a una mesa iluminada. Ya puedes apartarte del PC.</p>
+  <div class="row"><button id="watch" class="load" hidden>Seguir edición del PC</button><button class="ghost" data-panel="modelo">Editar en este teléfono</button></div>
+  <p class="fine">Reconstrucción aproximada · Maqueta original de 6,7 MB. Torre de 21,4 cm y base de 70 cm. El paisaje lejano está comprimido. Los cambios del editor se ven en 3D, fuera de RA.</p>
+  <div class="attribution">© OpenStreetMap contributors · openstreetmap.org/copyright · Terrain Tiles / USGS</div>
+ </div>
+</section>

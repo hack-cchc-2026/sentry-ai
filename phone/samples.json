@@ -1,0 +1,377 @@
+{
+  "right": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-right-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": {
+      "approved": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3000,
+          0
+        ],
+        [
+          0,
+          3000,
+          2600
+        ],
+        [
+          0,
+          0,
+          2600
+        ]
+      ],
+      "observed": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          60,
+          3000,
+          0
+        ],
+        [
+          60,
+          3000,
+          2600
+        ],
+        [
+          60,
+          0,
+          2600
+        ]
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        0
+      ],
+      "corner_mm": [
+        60.0,
+        60.0,
+        60.0,
+        60.0
+      ],
+      "midpoint_mm": 60.0,
+      "yaw_deg": 0.0,
+      "worst": 0,
+      "coverage": 1,
+      "residual_mm": 0.0,
+      "uncertainty_mm": 2.0,
+      "tolerance_mm": 20,
+      "mm_per_unit": 1
+    },
+    "clearance": false,
+    "review": true,
+    "status": "possible_deviation",
+    "reason": "Posible desviación en el extremo A (+60.0 mm)."
+  },
+  "left": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-left-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": {
+      "approved": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3000,
+          0
+        ],
+        [
+          0,
+          3000,
+          2600
+        ],
+        [
+          0,
+          0,
+          2600
+        ]
+      ],
+      "observed": [
+        [
+          -60,
+          0,
+          0
+        ],
+        [
+          -60,
+          3000,
+          0
+        ],
+        [
+          -60,
+          3000,
+          2600
+        ],
+        [
+          -60,
+          0,
+          2600
+        ]
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        0
+      ],
+      "corner_mm": [
+        -60.0,
+        -60.0,
+        -60.0,
+        -60.0
+      ],
+      "midpoint_mm": -60.0,
+      "yaw_deg": 0.0,
+      "worst": 0,
+      "coverage": 1,
+      "residual_mm": 0.0,
+      "uncertainty_mm": 2.0,
+      "tolerance_mm": 20,
+      "mm_per_unit": 1
+    },
+    "clearance": false,
+    "review": true,
+    "status": "possible_deviation",
+    "reason": "Posible desviación en el extremo A (-60.0 mm)."
+  },
+  "aligned": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-aligned-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": {
+      "approved": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3000,
+          0
+        ],
+        [
+          0,
+          3000,
+          2600
+        ],
+        [
+          0,
+          0,
+          2600
+        ]
+      ],
+      "observed": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3000,
+          0
+        ],
+        [
+          0,
+          3000,
+          2600
+        ],
+        [
+          0,
+          0,
+          2600
+        ]
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        0
+      ],
+      "corner_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "midpoint_mm": 0.0,
+      "yaw_deg": 0.0,
+      "worst": 0,
+      "coverage": 1,
+      "residual_mm": 0.0,
+      "uncertainty_mm": 2.0,
+      "tolerance_mm": 20,
+      "mm_per_unit": 1
+    },
+    "clearance": false,
+    "review": false,
+    "status": "no_signal",
+    "reason": "Sin indicio fuera del margen en esta muestra. Requiere revisión humana."
+  },
+  "rotated": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-rotated-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": {
+      "approved": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3000,
+          0
+        ],
+        [
+          0,
+          3000,
+          2600
+        ],
+        [
+          0,
+          0,
+          2600
+        ]
+      ],
+      "observed": [
+        [
+          -45,
+          0,
+          0
+        ],
+        [
+          45,
+          3000,
+          0
+        ],
+        [
+          45,
+          3000,
+          2600
+        ],
+        [
+          -45,
+          0,
+          2600
+        ]
+      ],
+      "normal": [
+        1.0,
+        -0.0,
+        0
+      ],
+      "corner_mm": [
+        -45.0,
+        45.0,
+        45.0,
+        -45.0
+      ],
+      "midpoint_mm": 0.0,
+      "yaw_deg": 1.7183580016554572,
+      "worst": 0,
+      "coverage": 1,
+      "residual_mm": 0.0,
+      "uncertainty_mm": 2.0,
+      "tolerance_mm": 20,
+      "mm_per_unit": 1
+    },
+    "clearance": false,
+    "review": true,
+    "status": "possible_deviation",
+    "reason": "Posible desviación en el extremo A (-45.0 mm)."
+  },
+  "image": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-image-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": null,
+    "clearance": false,
+    "review": false,
+    "status": "unavailable",
+    "reason": "Se necesitan referencias autorizadas y una reconstrucción registrada."
+  },
+  "scale": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R4",
+    "source": "synthetic-scale-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": null,
+    "clearance": false,
+    "review": false,
+    "status": "unavailable",
+    "reason": "Escala métrica sin verificar."
+  },
+  "old": {
+    "schema": "wall-offset/1",
+    "synthetic": true,
+    "plan": "EL-01",
+    "element": "M-01",
+    "revision": "R4",
+    "observed_revision": "R3",
+    "source": "synthetic-old-v1",
+    "frame": "pasillo-ENU-1",
+    "policy": "prueba-R4-v1",
+    "unit": "mm",
+    "measurement": null,
+    "clearance": false,
+    "review": false,
+    "status": "unavailable",
+    "reason": "La revisión del modelo o la observación no coincide con el plano vigente."
+  }
+}

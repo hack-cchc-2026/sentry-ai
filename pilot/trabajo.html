@@ -1,0 +1,148 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111113"><link rel="manifest" href="/manifest.webmanifest"><title>SENTRY · Obra</title>
+<style>
+*{box-sizing:border-box}body{background:#111113;color:#efeeeb;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;margin:0}main{max-width:1060px;margin:auto;padding:26px clamp(16px,4vw,52px)}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:22px;border-bottom:1px solid #323236;letter-spacing:3px}header span{font-size:12px;color:#dbc298;letter-spacing:0;margin-left:auto}nav{margin:16px 0 44px;gap:4px}button,a,.load,select{color:#cccbd0;background:transparent;border:0;padding:12px;font:inherit;cursor:pointer;text-decoration:none;border-radius:9px;max-width:100%}button.active,select{background:#29292e;color:white}h1{font-size:clamp(32px,5vw,44px);line-height:1.15;letter-spacing:-.045em;margin:0 0 15px}p{color:#b9b9c2;max-width:68ch}small,a{color:#dfc79f}.load{display:inline-block;background:#efd2a2;color:#161616;font-weight:600;padding:12px 20px}article{padding:20px 0;border-bottom:1px solid #373739;overflow-wrap:anywhere}progress{display:block;width:100%;height:10px;accent-color:#debd85;margin:12px 0}b{font-weight:600}img{max-width:100%}#msg{color:#f6bb95}footer{margin-top:44px;border-top:1px solid #333;padding-top:16px;font-size:13px;color:#aaa}input[type=file]{display:none}select{margin:16px 8px 0 0}a{text-decoration:underline}button:focus-visible,a:focus-visible{outline:2px solid #dfbf83}
+</style>
+<link rel="stylesheet" href="/workspace.css">
+<!-- WIN32_HEADER -->
+<main><div class="ambient" aria-hidden="true"></div><header><button class="wordmark" data-panel="inicio" aria-label="Inicio de SENTRY"><img src="/studio/mark.svg" alt="">SENTRY</button><span>Obras · Archivo público</span><button id="openTools" aria-haspopup="dialog">Herramientas</button></header>
+<nav><button class="active" data-panel="avance">Avance</button><button data-panel="edificio">Edificio 3D</button><button data-panel="registros">Mis registros</button><button data-panel="planos">Planos</button><button data-panel="ruido">Ruido</button></nav>
+<dialog id="tools"><form method="dialog"><strong>Herramientas</strong><button>Cerrar</button></form><div id="toolList"><button data-panel="inicio">Inicio</button><button data-panel="planos">Planos y revisión</button><button data-panel="presupuesto">Presupuesto</button><button data-panel="predio">Predio</button><button data-panel="edificio">Escena 3D</button><button data-panel="ruido">Ruido</button><button data-panel="cuenta">Cuenta</button><button data-panel="chat">Chat</button><button data-panel="avance">Avance</button><button data-panel="registros">Mis registros</button><button data-panel="qr">Planos QR</button></div></dialog>
+<style>
+[hidden]{display:none!important}.towerGrid{display:grid;grid-template-columns:1.6fr 1fr;gap:32px}#tower{display:block;width:100%;height:clamp(410px,62vh,690px);touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 45%,#293039,#15171a 72%);border-radius:16px;border:1px solid #363b40}#cut{width:100%;accent-color:#dbba85}aside div{padding:14px 0;border-bottom:1px solid #333}aside b{display:block;font-size:22px}#height{float:right;color:#edd19f}nav{margin-bottom:24px}aside p{font-size:14px}nav button{font-size:14px;padding:11px}
+@media(max-width:720px){.towerGrid{grid-template-columns:1fr;gap:16px}#tower{height:47vh;min-height:335px}nav{gap:0}nav button{padding:10px 7px}}
+</style><style>
+#map canvas{display:block;width:min(100%,710px);height:auto;margin:16px 0;border-radius:12px}#map select{width:100%;margin:0}#map p,#result,#caption{overflow-wrap:anywhere}
+html{color-scheme:dark}
+select,#parkPick{
+ appearance:none;-webkit-appearance:none;
+ background:#252528 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23dfbf88' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;
+ border:1px solid #424247;color:#f6f4f0;-webkit-text-fill-color:#f6f4f0;
+ text-overflow:ellipsis;min-height:48px
+}
+option{background:#252528;color:white}
+button,nav button,.load{min-height:44px}
+select,#map select,#parkPick{padding:12px 40px 12px 13px}
+nav{flex-wrap:wrap}#parkPick{margin:0;width:100%;font-size:16px;text-overflow:ellipsis}
+#parkTitle{margin:12px 0 18px;font-size:clamp(27px,4vw,40px)}
+#parkValue{font-size:52px;letter-spacing:-2px;color:#eed2a1;display:block;line-height:1.15}
+#parkIntro{display:grid;grid-template-columns:1fr 230px;gap:24px;align-items:center;padding:32px 0 24px;border-bottom:1px solid #36363c}
+#parkIntro p{margin:4px 0;font-size:14px}
+#phaseList b{display:flex;justify-content:space-between;font-size:18px}
+#phaseList dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 0}
+#phaseList dt{color:#acacb5;font-size:13px}
+#phaseList dd{margin:0}
+#phaseList article{padding:15px 0}
+#phaseList progress{height:8px;accent-color:#babdc4}
+#phaseList article:last-child progress{accent-color:#e6be80}
+#parkSource{font-size:13px;max-width:none}
+@media(max-width:650px){#parkIntro{grid-template-columns:1fr;gap:4px;padding:20px 0}#phaseList dl{grid-template-columns:1fr 1fr}#parkValue{font-size:38px}nav button{padding:8px 6px}}
+@media(max-width:500px){
+ main{padding-top:15px}header{padding-bottom:13px}header span{letter-spacing:0;font-size:11px}
+ nav{margin:9px 0 18px;flex-wrap:nowrap;justify-content:space-between;gap:1px}
+ nav button{font-size:clamp(11px,3.4vw,14px);padding:8px 4px;white-space:nowrap}
+ #parkIntro h1{margin-bottom:10px}
+ #parkIntro{gap:12px}
+ #result article h2{font-size:21px;line-height:1.24}
+}
+</style>
+<link rel="stylesheet" href="/studio.css">
+<section id="avance">
+<div class="pagebar"><label for="parkPick">Avance de obra</label><select id="parkPick"><option value="costanera">Gran Torre Santiago · Chile</option></select><button id="openRecords" data-panel="registros">Importar mis registros ↗</button></div>
+<div id="chronicle" class="split">
+ <div class="stage">
+  <canvas id="reportTower" role="img"></canvas>
+  <div id="stepDates"><button id="earlier" aria-label="Hito anterior">←</button><button id="later" aria-label="Hito siguiente">→</button></div>
+  <button id="openCut" data-panel="edificio">Explorar en 3D ↗</button>
+ </div>
+ <div class="report">
+  <small class="kicker">Costanera Center · Providencia</small>
+  <h1>Gran Torre Santiago</h1>
+  <div class="reading"><strong id="reportHeight"></strong><div><time id="reportDate"></time><span id="reportDelta"></span></div></div>
+  <p id="reportText" aria-live="polite"></p>
+  <div id="history" aria-label="Alturas publicadas"></div>
+  <div id="reportSource"></div>
+  <p class="fine">El corte ilustra la altura informada en cada fecha. La fachada es aproximada. No hay porcentaje de ejecución verificado.</p>
+ </div>
+</div>
+<div id="nyc" hidden><div id="parkIntro"><div><small id="parkMeta"></small><h1 id="parkTitle">Cargando obra…</h1><p id="parkDate"></p></div>
+<div><b id="parkValue"></b>Construcción informada<p>Según NYC Parks</p></div></div>
+<div id="phaseList"></div><p id="parkSource">NYC Open Data · Capital Project Tracker · 4hcv-tc5r · Copia del 20 dic 2026. El organismo informa el porcentaje por fase. Sin medición independiente ni ruta crítica.</p></div>
+<p id="projectLoad" role="status"></p>
+</section>
+<section hidden class="towerGrid" id="edificio">
+<div class="view">
+<canvas id="tower" aria-label="Gran Torre Santiago en 3D. Arrastra para girar o inclinar."></canvas>
+<div class="row"><button id="orbit">Girar 45°</button><button id="zoom" aria-pressed="false">Zoom</button><button id="reset">Restablecer</button></div>
+<label for="cut">Corte horizontal <output id="height" for="cut"></output></label><input id="cut" type="range" min="1" max="300" step=".5" value="300"></div>
+<aside>
+<small class="kicker">Costanera Center · Chile</small>
+<h1>Gran Torre Santiago</h1>
+<dl class="spec"><div><dt>Altura final</dt><dd>300 m</dd></div><div><dt>Arquitectura</dt><dd>Pelli Clarke &amp; Partners</dd></div></dl>
+<h2>Alturas documentadas</h2>
+<div id="cuts"></div><p id="cutDate" aria-live="polite"></p><div id="cutSource"></div>
+<p class="fine">Gira la torre o elige un corte. La envolvente y el interior son aproximados. El archivo de realidad aumentada muestra la torre completa.</p>
+<a class="load" href="/ar.html">Abrir visor 3D y AR ↗</a>
+<a data-panel="qr" href="/obra?panel=qr">Mostrar QR en la PC</a>
+</aside></section>
+<section hidden id="registros">
+<small class="kicker">Avance · Archivo local</small><h1>Mis registros</h1>
+<p>Contrasta cantidades previstas y ejecutadas por actividad, fecha y plano. Incluye una referencia a la evidencia de cada medición.</p>
+<div class="upload row"><button class="load" onclick="document.querySelector('#csv').click()">Importar avance</button><input type="file" id="csv" accept=".csv"><a download="avance.csv" href="/avance.csv">Plantilla CSV ↓</a><span>CSV · Hasta 4 MB</span></div>
+<div id="filters"></div><div id="result"><p>También puedes abrir los registros de avance, fases o comparativa de NYC Parks.</p></div></section>
+<section hidden id="planos"><small class="kicker">Revisión documental</small><h1>Planos</h1>
+<div id="sheetTools"><div class="upload row"><button class="load" onclick="document.querySelector('#sheet').click()">Abrir archivo</button><input id="sheet" type="file" accept="image/png,image/jpeg,.geojson"><span>PNG o JPG · 20 MB &nbsp; / &nbsp; GeoJSON · 8 MB</span></div><p id="caption"></p><div id="map"></div><img hidden id="preview" alt="Lámina local"></div>
+<div class="split floor" id="offices">
+<div id="floorPlan" aria-label="Distribución esquemática de las oficinas"><span>Núcleo</span></div>
+<div><small class="kicker">Gran Torre Santiago · Piso 34</small><h2>Oficinas</h2>
+<p>Elige una oficina para consultar la superficie de la propuesta comercial.</p>
+<output id="officeDetail" aria-live="polite"></output>
+<p class="fine">Esquema sin escala. Para ejecutar trabajos se necesita el plano aprobado y su revisión vigente.</p>
+<div data-source="floor"></div></div></div></section>
+<section hidden id="ruido"><small class="kicker">Registro acústico</small><h1>Ruido en obra</h1>
+<div class="upload row"><button class="load" onclick="document.querySelector('#sound').click()">Importar mediciones</button><input id="sound" type="file" accept=".csv"><a download href="/ruido.csv">Plantilla CSV ↓</a><span>CSV · Hasta 4 MB</span></div>
+<p>El LAeq se calcula por punto y duración. Comprueba la calibración del instrumento antes de interpretar los valores.</p>
+<div id="readings"></div>
+<div id="noiseArchive"><small class="kicker">Archivo independiente · 19 dic 2026 UTC</small><h2>Barcelona</h2>
+<p>166 lecturas de 200 estaciones. Las otras 34 no informaron un valor. Sin mediciones disponibles de la Gran Torre Santiago.</p>
+<div id="histogram" aria-label="Cantidad de estaciones por intervalo de 5 dB(A)"></div>
+<p class="fine">LAeq en dB(A) · Cada columna agrupa desde el valor indicado hasta el siguiente tramo, sin incluirlo. Ajuntament de Barcelona / Sentilo Connecta BCN.</p></div></section>
+<section hidden id="inicio">
+<img class="hero" src="/studio/mark.svg" alt="">
+<small>ARCHIVO DE OBRAS</small>
+<h1>¿Qué revisamos hoy?</h1>
+<form id="consult">
+<textarea id="question" rows="2" required maxlength="250" aria-label="Consulta de obra" placeholder="Pregunta por la torre, sus planos o sus hitos"></textarea>
+<div><span id="queryScope">Gran Torre Santiago</span><button disabled aria-label="Enviar consulta">↑</button></div>
+</form>
+<div class="chips"><button data-panel="edificio">Recorrer la torre</button><button data-panel="planos">Revisar planos</button><button data-panel="ruido">Ver ruido en obra</button></div>
+<button id="homeProject" data-panel="avance"><span id="homeName">Gran Torre Santiago</span><span id="homeValue">300 m</span><span id="homeDate">Altura publicada</span><em>Abrir avance →</em></button>
+</section>
+<section hidden id="presupuesto"><small class="kicker">Inversión y cantidades</small><h1>Presupuesto</h1>
+<div class="split accounts">
+<div><h2>Costanera Center</h2>
+<strong>Más de US$ 1.000 millones</strong>
+<p>Estimación de inversión para el complejo completo publicada en octubre de 2011. No se conoce aquí el gasto final exclusivo de la torre.</p><div data-source="budget"></div></div>
+<div><h2>Fundación de la torre</h2>
+<dl class="spec"><div><dt>Hormigón H50</dt><dd>9.000 m³</dd></div><div><dt>Acero</dt><dd>220.000 kg</dd></div></dl>
+<p class="fine">Cantidades históricas de la losa. Sin inventario disponible ni precios unitarios.</p><div data-source="structure"></div></div>
+</div>
+<h2>NYC Parks</h2><p>Financiamiento publicado por proyecto en dólares estadounidenses. Sin desglose del gasto ejecutado.</p><div id="funds"></div></section>
+<section hidden id="predio"><small class="kicker">Terreno y entorno</small><h1>Predio</h1>
+<p>Abre las huellas de edificios de un GeoJSON para explorar el sector. Confirma los deslindes con la documentación oficial del predio.</p>
+<div id="siteFile"></div>
+<div class="split accounts">
+<div><small class="kicker">Providencia · Santiago</small><h2>Costanera Center</h2>
+<p>La manzana que rodean Nueva Los Leones, Vitacura, Nueva Tajamar y Andrés Bello abarca 47.000 m² según el informe de 2011. Falta el polígono legal y el CIP del predio.</p><div data-source="zone"></div></div>
+<div><h2>Gran Torre Santiago</h2><dl class="spec"><div><dt>Losa de fundación</dt><dd>52,8 × 52,8 m</dd></div><div><dt>Espesor</dt><dd>3 m</dd></div><div><dt>Núcleo en planta tipo</dt><dd>26,8 × 24,6 m</dd></div></dl><div data-source="structure"></div></div>
+</div></section>
+<section hidden id="cuenta"><small class="kicker">Configuración local</small><h1>Cuenta y preferencias</h1><p>Estás en el archivo público de SENTRY. No hay una sesión de empresa activa.</p>
+<div id="sessionTools"><label for="density">Espaciado de la interfaz</label><select id="density"><option value="normal">Normal</option><option value="compact">Compacto</option></select><button id="clearSession">Descartar archivos y recargar</button></div>
+<p id="windowHelp" hidden>En Windows arrastra los bordes de la ventana o pulsa Alt + Espacio para elegir el tamaño.</p></section>
+<section hidden id="chat"><small class="kicker">Consulta de fuentes</small><h1>Pregúntale al archivo</h1><p>Busca por palabras clave dentro del proyecto elegido. Tus preguntas se procesan en esta pestaña.</p>
+<label for="chatProject">Proyecto</label><select id="chatProject"><option value="costanera">Gran Torre Santiago · Chile</option></select>
+<form id="askForm"><input type="text" id="ask" maxlength="250" placeholder="¿Qué altura tenía en 2011?" aria-label="Pregunta" required><button disabled class="load">Consultar</button></form>
+<div id="suggestions"></div><div id="answers" aria-live="polite"></div></section>
+<section hidden id="qr"><small class="kicker">Costanera Center · Visor 3D</small><h1>Gran Torre Santiago</h1><p>Escanea una vez para abrir la torre en tu teléfono.</p><img src="/costanera.svg" loading="lazy" alt="Código de Gran Torre Santiago para móvil"><a href="/ar.html">Abrir visor aquí ↗</a></section>
+<p id="msg" role="status"></p><footer>Los archivos que importas permanecen en esta pestaña y se descartan al cerrarla o recargar. No se sincronizan con otros dispositivos.</footer></main><script src="/costanera.js"></script>
+<script src="/archive.js"></script><script src="/torre.js"></script>
+<script src="/studio/ruido/noise-core.js"></script><script src="/imports.js"></script><script src="/trabajo.js"></script><script src="/scales.js"></script><script src="/dossier.js"></script><script src="/workspace.js"></script><script src="/parks.js"></script></html>

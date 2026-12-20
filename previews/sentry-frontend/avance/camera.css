@@ -1,0 +1,11 @@
+/* Preview only: scene canvases must be transparent. */
+[data-camera-stage] { isolation:isolate; }
+.sentry-camera-feed { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; z-index:-1; }
+.sentry-camera-feed[hidden] { display:none; }
+.camera-preview-on [data-camera-surface],.camera-preview-on canvas { background:transparent !important; }
+[data-camera-status]:empty { display:none; }
+[data-camera-status] { font-size:.78rem; line-height:1.45; color:inherit; }
+
+.camera-marker-locked [data-camera-surface] { translate:var(--marker-shift-x,0) var(--marker-shift-y,0); }
+.sentry-camera-alert {position:absolute;z-index:5;top:12px;left:12px;right:12px;margin:0;padding:13px 15px;border:1px solid #ffc47799;border-radius:18px;background:#32251aee;color:#fff3dc;box-shadow:0 12px 23px #0007;font-size:.84rem;line-height:1.45;}
+.sentry-camera-alert[hidden] {display:none;}

@@ -1,0 +1,198 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambios de plano y presupuesto</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#101011;color:white;max-width:760px;margin:auto;padding:16px}
+h1,h2{line-height:1.15}a,small{color:#90f3da}section,fieldset{background:#1c1c1e;margin:14px 0;border-radius:14px;border:none;padding:14px;min-width:0}
+input,select,button{display:block;width:100%;min-height:46px;background:white;color:#101011;border:0;font:inherit;padding:8px;border-radius:10px;margin:4px 0 10px}
+button{font-weight:bold;background:#90f3da}button:disabled{opacity:.45}p,summary{overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}summary{cursor:pointer;padding:10px}
+#message{color:#ffd586}output{display:block}label{min-width:0}
+
+html:not(.light){color-scheme:dark}
+html:not(.light) :is(input,select){background:#232326;color:#f4f2ee;border:1px solid #505054}
+html:not(.light) :is(a,small){color:#ebcd9d}
+html:not(.light) button:not(#appearance){background:#e5c18a;color:#171514}
+#revHint{display:block;padding:12px 14px;border:1px solid #8886;border-radius:10px;margin:6px 0}
+#revHint[hidden],#rev[hidden]{display:none}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style><script defer src="/theme.js"></script>
+<a href="/">Volver a planos</a>
+<h1>Cambios de plano y presupuesto</h1>
+<small id="site"></small>
+<p>Simulación local · CLP netos sin IVA. Sin compras, reservas ni aprobaciones.</p>
+<form>
+<label for="rev">Revisión propuesta</label>
+<select id="rev" required hidden></select>
+<div id="revHint" role="status">Consultando propuestas…</div>
+<p>Ingresar cantidades manuales enteras. En blanco queda pendiente. Indicar cero si se verificó que no aplica.</p>
+<div class="grid">
+<label>Fecha de corte<input id="cut" type="date" required></label>
+<label>Se necesita el<input id="due" type="date" required></label>
+<label>Proyecto inicial<input type="number" min="0" id="initial" required></label>
+<label>Mano de obra adicional<input type="number" min="0" id="work"></label>
+<label>Retrabajo adicional<input type="number" min="0" id="redo"></label>
+</div>
+<h2>Metrado por elemento</h2>
+<div id="lines"></div>
+<button id="more" type="button">Agregar elemento</button>
+<template id="row">
+<fieldset><div class="grid">
+<label>Elemento<input name="id" required></label>
+<label>Material<input name="material" required></label>
+<label>Unidad<select name="unidad"><option>ud</option><option>m</option><option>mm</option><option>kg</option></select></label>
+<label>Vigente<input type="number" min="0" name="antes"></label>
+<label>Propuesta<input type="number" min="0" name="después"></label>
+<label>Rehacer<input type="number" min="0" name="rehacer"></label>
+<label>Valor unitario de stock<input type="number" min="1" name="stock"></label>
+<label>Precio de compra unitario<input type="number" min="1" name="compra"></label>
+<label>Fecha de precio<input type="date" name="fecha"></label>
+<label>Fecha de pago<input type="date" name="pago"></label>
+</div><button type="button">Quitar fila</button></fieldset>
+</template>
+<label>Identificador de solicitud<input id="key" maxlength="60" placeholder="casa-1"></label>
+<button id="estimate">Comparar revisiones</button>
+</form>
+<p role="status" id="message"></p>
+<output id="out"></output>
+<button id="save" disabled>Guardar solicitud sin aprobar</button>
+<h2>Últimas solicitudes</h2><div id="saved"></div>
+<script>
+const el=id=>document.getElementById(id)
+const form=document.querySelector('form')
+let current,preview
+const showError=e=>{el('message').textContent=e.message;el('message').scrollIntoView()}
+async function api(action,body={}){
+ const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,action})})
+ const result=await response.json()
+ if(!response.ok) throw Error(result.error)
+ return result
+}
+function invalidate(){
+ preview=null
+ el('save').disabled=true
+ el('out').replaceChildren()
+ el('message').textContent=''
+}
+function row(){
+ invalidate()
+ const field=el('row').content.firstElementChild.cloneNode(true)
+ field.querySelector('button').onclick=()=>{field.remove();invalidate()}
+ el('lines').append(field)
+}
+el('more').onclick=row
+form.oninput=invalidate
+row()
+const numeric=node=>node.value===''?null:Number(node.value)
+function entries(){
+ const elementos=[], precios=Object.create(null)
+ for(const f of document.querySelectorAll('#lines fieldset')){
+   const read=k=>f.querySelector('[name="'+k+'"]')
+   const material=read('material').value,unidad=read('unidad').value
+   elementos.push({id:read('id').value,material,unidad,antes:numeric(read('antes')),
+      después:numeric(read('después')),rehacer:numeric(read('rehacer'))})
+   const p={unidad,stock:numeric(read('stock')),compra:numeric(read('compra')),
+      fecha:read('fecha').value||null,pago:read('pago').value||null}
+   if(precios[material] && JSON.stringify(p)!==JSON.stringify(precios[material]))
+      throw Error('Repite el mismo precio, unidad y fechas por material')
+   precios[material]=p
+ }
+ return {vigente:current,propuesta:el('rev').value,corte:el('cut').value,necesario:el('due').value,
+    moneda:'CLP',base:'neto sin IVA',inicial:numeric(el('initial')),mano_obra:numeric(el('work')),
+    costo_retrabajo:numeric(el('redo')),elementos,precios}
+}
+function add(parent,tag,text){
+ const n=document.createElement(tag)
+ n.textContent=text
+ parent.append(n)
+ return n
+}
+function render(root,r){
+ add(root,'h2',r.plano+' · '+r.vigente+' → '+r.propuesta)
+ for(const c of r.cambios)
+   add(root,'p',c.id+' · '+c.material+' ('+c.unidad+') · '+(c.estado||
+     'Agregar '+c.agregar+' · Quitar '+c.quitar+' · Rehacer '+c.rehacer))
+ const fmt=n=>n==null?'Pendiente':n.toLocaleString('es-CL')
+ for(const m of r.bodega){
+   const card=add(root,'section','')
+   add(card,'strong','Bodega · '+m.material+' ('+m.unidad+')')
+   if(m.estado)add(card,'p',m.estado)
+   if(m.físico==null)continue
+   add(card,'p','Físico '+m.físico+' · Reservas '+m.reservas+' · Disponible apto '+m.disponible_apto+
+     ' · Incluye reutilizable '+m.reutilizable_incluido)
+   add(card,'p','Necesidad adicional '+fmt(m.demanda)+' · Consumo '+fmt(m.consumo)+' · Faltante '+fmt(m.faltante)+
+     ' · Saldo sin compra '+fmt(m.proyectado))
+   if(m.demanda!=null){
+     add(card,'p','Stock por unidad '+fmt(m.valor_unitario_stock)+' · Imputado '+fmt(m.costo_stock))
+     add(card,'p','Compra prevista '+m.faltante+' × '+fmt(m.precio_compra)+' = '+fmt(m.compra_neta)+
+       ' CLP netos · Precio '+(m.fecha_precio||'sin fecha')+' · Pago '+(m.pago||'sin fecha'))
+   }
+ }
+ const b=r.presupuesto
+ add(root,'h2',b.estado)
+ add(root,'p','CLP netos sin IVA · Inicial '+fmt(b.inicial)+' · Después '+fmt(b.total)+
+   ' · Diferencia '+(b.diferencia>0?'+':'')+fmt(b.diferencia))
+ add(root,'p','Stock conocido '+fmt(b.stock_conocido)+' · Compras conocidas '+fmt(b.compras_conocidas)+
+   ' · Mano de obra '+fmt(b.mano_obra)+' · Retrabajo '+fmt(b.retrabajo))
+ add(root,'strong','Subtotal conocido '+fmt(b.subtotal_conocido)+' · Pago de materiales al corte '+fmt(b.pago_materiales_hoy))
+ add(root,'p','Por revisar: '+r.riesgos_por_revisar.join(' · '))
+}
+async function historyList(){
+ const records=await api('requests')
+ el('saved').replaceChildren()
+ for(const item of records){
+   const panel=add(el('saved'),'details','')
+   add(panel,'summary',item.id+' · '+item.autor+' · '+item.utc+' UTC')
+   render(panel,item.solicitud.resultado)
+ }
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ invalidate()
+ try{
+   const input=entries()
+   const r=await api('estimate',{input})
+   if(JSON.stringify(input)!==JSON.stringify(entries()))return
+   preview=input
+   el('out').replaceChildren()
+   render(el('out'),r)
+   el('save').disabled=false
+   el('out').scrollIntoView()
+ }catch(e){showError(e)}
+}
+el('save').onclick=async()=>{
+ if(!preview)return
+ try{
+   if(!el('key').value)throw Error('Indica un identificador y vuelve a comparar')
+   const result=await api('save',{input:preview,id:el('key').value})
+   el('message').textContent='Guardada sin aprobar · '+result.guardada
+   el('save').disabled=true
+   await historyList()
+   el('message').scrollIntoView()
+ }catch(e){showError(e)}
+}
+let loading=false
+async function refresh(){
+ if(document.hidden||loading)return
+ loading=true
+ try{
+ const s=await api('read')
+ const choices=Object.entries(s.plans).filter(([,p])=>p.state==='Pendiente de aprobación'&&p.previous===s.current).map(([v])=>v)
+ if(current===s.current && JSON.stringify(choices)===JSON.stringify([...el('rev').options].map(o=>o.value)))return
+ const changed=current && current!==s.current
+ invalidate()
+ el('rev').replaceChildren()
+ current=s.current
+ el('site').textContent=s.site+' · Pasillo · EL-01 · Vigente '+current
+ for(const rev of choices)el('rev').add(new Option(rev,rev))
+ el('rev').hidden=!choices.length
+ el('revHint').hidden=!!choices.length
+ el('estimate').disabled=!choices.length
+ if(!choices.length)el('revHint').textContent='Sin propuestas pendientes. Registra una propuesta DXF en Planos y revisión para comparar con '+current+'.'
+ if(changed)el('message').textContent='Cambió el plano vigente. Revisa los metrados antes de volver a comparar.'
+ await historyList()
+ }catch(e){invalidate();current=null;showError(e)}finally{loading=false}
+}
+refresh()
+setInterval(refresh,2000)
+document.addEventListener('visibilitychange',refresh)
+</script></html>

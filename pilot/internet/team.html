@@ -1,0 +1,70 @@
+<section id="equipo" hidden>
+ <small class="kicker">Norte &nbsp; / &nbsp; Piloto privado · Datos ficticios</small>
+ <h1>Obra compartida</h1>
+ <p id="teamMsg" role="status">Abre el enlace del PC autorizado para acceder a la obra.</p>
+ <div id="teamBody" hidden>
+  <div id="teamTools" class="row">
+   <button data-tab="drawing">EL-01</button><button data-tab="progress">Avance</button>
+   <button data-tab="stock">Materiales</button><button data-tab="quote" id="budgetAccess">Presupuesto</button>
+   <button data-tab="channel">Chat</button>
+   <button id="refreshBoard" class="ghost">Actualizar</button>
+  </div>
+  <div id="drawing" class="workPane">
+   <div id="sheetState"></div>
+   <div id="liveAlerts"></div>
+   <div id="revisions"></div>
+   <details id="newSheet">
+    <summary>Registrar propuesta DXF</summary>
+    <p>Solo archivos ficticios de prueba. Se guarda la copia original en el piloto. Máximo 100 KB, texto ASCII, hasta 500 líneas 2D en metros o milímetros.</p>
+    <form id="uploadDraft"><label>Revisión<input name="revision" pattern="R[1-9][0-9]{0,3}" placeholder="R5" required></label>
+    <label>Procedencia<input name="origin" required maxlength="80"></label>
+    <label>Archivo DXF<input type="file" accept=".dxf" name="source" required></label>
+    <button class="load">Registrar sin aprobar</button></form>
+   </details>
+  </div>
+  <div id="progress" class="workPane" hidden>
+   <h2>Avance declarado</h2>
+   <p>Cada registro es un corte independiente de la obra ficticia. Sin verificación en terreno.</p>
+   <form id="take"><label>Partida<input name="activity" required maxlength="80"></label>
+    <label>Referencia<input name="ref" required pattern="[a-zA-Z0-9._\-]{1,60}" placeholder="INS-01"></label>
+    <label>Ejecutado<input name="done" type="number" min="0" step="any" required></label>
+    <label>Total previsto<input name="total" type="number" min="0.001" step="any" required></label>
+    <label>Unidad<select name="unit"><option>ud</option><option>m</option><option>m²</option><option>m³</option></select></label>
+    <button class="load">Registrar corte</button>
+   </form>
+   <div id="teamCuts"></div>
+  </div>
+  <div id="stock" class="workPane" hidden>
+   <h2>Lotes de paneles</h2>
+   <p>Solo las unidades liberadas cuentan como disponibles. Inspección recibe, comprueba e instala. El encargado libera o retiene.</p>
+   <form id="receive">
+    <label>Lote<input name="lot" required maxlength="60" placeholder="LOTE-01"></label>
+    <label>Unidades recibidas<input name="quantity" required type="number" min="1"></label>
+    <button class="load">Recibir en retención</button>
+   </form>
+   <div id="lots"></div>
+   <div id="trace"></div>
+  </div>
+  <div id="quote" class="workPane" hidden>
+   <h2>Cambio de presupuesto</h2>
+   <p>Metrado manual de paneles adicionales por propuesta. Importes netos en CLP. Se consideran las existencias liberadas al corte de hoy.</p>
+   <p id="budgetEmpty">Registra una revisión DXF pendiente para estimar el cambio.</p>
+   <form id="calculate">
+    <label>Propuesta<select name="revision" required></select></label>
+    <label>Presupuesto inicial<input name="initial" type="number" min="0" required></label>
+    <label>Paneles adicionales<input name="count" type="number" min="1" required></label>
+    <label>Valor por unidad en bodega<input name="stock" type="number" min="1" required></label>
+    <label>Precio unitario de compra<input name="buy" type="number" min="1" required></label>
+    <label>Mano de obra<input name="labor" type="number" min="0" required></label>
+    <label>Retrabajo<input name="redo" type="number" min="0" required></label>
+    <button class="load">Guardar estimación</button>
+   </form>
+   <div id="costs"></div>
+  </div>
+  <div id="channel" class="workPane" hidden>
+   <h2>Canal de obra</h2>
+   <form id="sendTeam"><label>Mensaje para el equipo<input name="body" required maxlength="600" autocomplete="off"></label><button class="load">Enviar</button></form>
+   <div id="messages"></div>
+  </div>
+ </div>
+</section>

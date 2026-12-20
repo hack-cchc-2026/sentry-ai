@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-CL">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101214"><title>SENTRY · Ruido en obra</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="dashboard.css"><script defer src="noise-core.js"></script><script defer src="dashboard.js"></script></head>
+<body><aside class="side" aria-label="SENTRY"><a class="back-home" href="../index.html">← Volver al inicio</a><div class="brand"><img src="mark.svg" alt="" width="26" height="26"> SENTRY</div><div><p>Herramientas</p><span class="active" aria-current="page">Ruido en obra</span></div></aside>
+<main class="wrap"><p class="crumb"><span>SENTRY</span> / Prevención / Ruido</p><p class="eyebrow">Control preventivo</p><h1>Ruido en obra.</h1><p class="subtitle">Mide la tendencia. Revisa los picos. Registra qué cambió.</p>
+<span class="tag">Ruido ambiental · Sin sonómetro conectado · Importación CSV</span>
+<span class="tag" id="source" role="status">Datos simulados</span>
+<div class="bar" aria-label="Controles del análisis">
+<label class="file">Importar lecturas CSV<input type="file" accept=".csv,text/csv" id="csv"></label>
+<label>Punto de monitoreo<select id="point"></select></label>
+<label>Umbral interno dB(A)<input type="number" id="threshold" min="0" max="160" step="0.1" value="80" inputmode="decimal" aria-describedby="threshold-help"></label><button type="button" id="fixture" class="b">Cargar muestra</button>
+</div>
+<p class="quiet" id="threshold-help">Umbral de prueba editable, no límite legal. Se usa para marcar cada lectura de LAeq.</p>
+<p class="notice" id="import-status" role="alert" hidden></p>
+<section class="cards" aria-label="Indicadores">
+<div class="tile"><p>LAeq combinado</p><strong id="laeq">—</strong><p>dB(A) · tiempo medido</p></div>
+<div class="tile"><p>LAFmax</p><strong id="max">—</strong><p>dB(A) · máximo disponible</p></div>
+<div class="tile"><p>LCpeak</p><strong id="peak">—</strong><p>dB(C) · pico disponible</p></div>
+<div class="tile"><p>Lecturas en alerta</p><strong id="count">—</strong><p>Según umbral interno</p></div>
+</section>
+<section class="panel" aria-labelledby="trend-title"><h2 id="trend-title">Tendencia de LAeq por intervalo</h2>
+<div class="chart-box"><svg class="chart" id="chart" role="img" aria-label="Tendencia de LAeq; las lecturas exactas están en la tabla" viewBox="0 0 720 204"></svg></div>
+<div class="legend"><span><b>●</b> Lectura, dB(A)</span><span class="threshold">┄ Umbral interno</span><span id="coverage"></span></div></section>
+<section class="panel" aria-labelledby="readings-title"><h2 id="readings-title">Últimas lecturas</h2><div class="table-wrap" role="region" tabindex="0" aria-label="Tabla desplazable">
+<table><thead><tr><th>Hora en Chile</th><th>Duración</th><th>Faena</th><th>LAeq</th><th>LAFmax</th><th>LCpeak</th><th>Estado</th></tr></thead><tbody id="records"></tbody></table>
+</div><p id="table-note" class="quiet"></p></section>
+<details class="panel info"><summary>Formato CSV y alcance</summary><p>CSV UTF-8, separado por comas, decimal con punto e instantes UTC. Columnas obligatorias: <code>timestamp_utc,point_id,duration_s,laeq_dba</code>. Opcionales: <code>activity,lafmax_dba,lcpeak_dbc</code>. Una lectura por intervalo no superpuesto y por punto. Sin datos personales, conversaciones ni audio.</p><p>La importación queda en esta sesión y no se transmite. El panel no controla sensores, no evalúa exposición laboral y no certifica cumplimiento. Las cifras no distinguen ruido de fondo ni identifican automáticamente una fuente.</p></details>
+</main></body></html>

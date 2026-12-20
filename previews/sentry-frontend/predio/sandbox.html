@@ -1,0 +1,44 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SENTRY · Sandbox 3D</title><link rel="stylesheet" href="sandbox.css"><script defer src="vendor/three-0.160.1.min.js"></script><script defer src="vendor/suncalc-1.9.0.js"></script><script defer src="viewer.js"></script><script defer src="sandbox.js"></script></head>
+<body><header><a href="index.html">← Volver al predio</a><span>SENTRY · Herramientas</span></header>
+<main><p class="tag">Estudio local · Geometría declarada · Sin certificación</p>
+<h1>Escena del predio</h1>
+<p id="parcel">Coordenadas locales en metros · Sin deslinde verificado</p>
+<section class="stage">
+ <div class="tools"><button id="orbit" aria-pressed="true">Órbita</button><button id="plan-view" aria-pressed="false">Planta</button>
+ <button id="fit">Centrar</button><span id="legend">Arrastra para girar · Rueda para acercar</span></div>
+ <div id="viewport"><p id="empty">Agrega un volumen o carga el ejemplo para empezar.</p></div>
+ <div class="tools"><button id="sample">Cargar ejemplo ficticio</button>
+ <label>Alternativa<select id="variant"><option value="A">A · Propuesta inicial</option><option value="B">B · Propuesta alternativa</option></select></label>
+ <button id="copy">Copiar a la otra alternativa</button><button id="undo" disabled>Deshacer</button></div>
+</section>
+<section class="card"><h2>01 · Escena del predio</h2><div class="row">
+<label>Nombre de referencia<input id="site" maxlength="80" placeholder="Ej. Lote de estudio (opcional)"></label>
+<label>Norte verdadero respecto al eje +Y (°)<input id="north" type="number" min="0" max="359.99" step="0.01" placeholder="Sin confirmar"></label>
+<label>Nombre de la variante<input id="variant-name" maxlength="45"></label></div>
+<p>+X a la derecha, +Y arriba en planta, +Z vertical. Giros horarios desde +Y. Marco local sin CRS ni datum verificados. Alineación en obra bloqueada por falta de puntos de control.</p>
+<div class="actions"><button id="save-project" hidden>Guardar en el proyecto</button><a id="inspect" hidden href="/">Ir a inspección</a></div></section>
+<section class="card"><h2>Sol y sombra</h2>
+<div class="row">
+<label>Latitud (°)<input type="number" id="lat" min="-90" max="90" step="any"></label>
+<label>Longitud (°)<input type="number" id="lon" min="-180" max="180" step="any"></label>
+<label>Fecha · Santiago<input id="day" type="date"></label>
+<label>Hora local<select id="hour"></select></label></div>
+<p id="sun" role="status"></p><p id="facades"></p>
+<small>SunCalc · Azimut horario desde el norte verdadero. Terreno plano supuesto. La incidencia directa en el centro de cada fachada es orientativa. No estima calor interior.</small></section>
+<div class="grid"><section class="card"><h2 id="edit-title">02 · Añadir un objeto</h2>
+<form id="object"><label>Tipo<select id="kind"><option value="building">Volumen de vivienda</option><option value="neighbor">Edificio vecino</option><option value="tree">Árbol</option><option value="roof">Cubierta</option><option value="barrier">Muro o barrera</option><option value="pool">Piscina</option></select></label>
+<label>Nombre<input id="label" maxlength="60" required placeholder="Ej. Casa principal"></label>
+<div class="row">
+<label>Centro X (m)<input id="x" type="number" min="-10000" max="10000" step="0.01" required value="0"></label>
+<label>Centro Y (m)<input id="y" type="number" min="-10000" max="10000" step="0.01" required value="0"></label>
+<label>Cota de base Z (m)<input id="z" type="number" min="-500" max="10000" step="0.01" required value="0"></label>
+<label>Ancho (m)<input id="width" type="number" min="0.01" max="1000" step="0.01" required value="6"></label>
+<label>Largo (m)<input id="length" type="number" min="0.01" max="1000" step="0.01" required value="9"></label>
+<label>Altura (m)<input id="height" type="number" min="0.01" max="1000" step="0.01" required value="3"></label>
+<label>Giro respecto a +Y (°)<input id="angle" type="number" min="0" max="359.99" step="0.01" required value="0"></label>
+</div><button id="save" class="primary" type="submit">Añadir objeto</button> <button id="clear-edit" type="button" hidden>Cancelar edición</button></form>
+</section><section class="card"><h2>03 · Objetos de la alternativa</h2><p>El origen es local, no una coordenada de replanteo.</p><ul id="objects"></ul></section></div>
+<section class="card"><h2>04 · Guardar o recuperar la escena</h2><p>Descarga el archivo local de la escena. El guardado de proyecto usa la base de esta sesión local.</p><div class="actions"><button id="download" type="button">Guardar escena JSON</button><label>Abrir escena JSON<input id="upload" type="file" accept=".json,application/json"></label></div></section>
+<p role="status" id="status"></p><a href="index.html#sol">Ver serie horaria PVGIS</a>
+<dialog id="confirm"><h2>Reemplazar la otra alternativa</h2><p>La variante destino contiene objetos. Puedes deshacer el reemplazo.</p><button id="copy-confirm" type="button">Reemplazar</button> <button id="copy-no" type="button">Cancelar</button></dialog>
+</main></body></html>

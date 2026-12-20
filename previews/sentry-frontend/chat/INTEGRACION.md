@@ -1,0 +1,6 @@
+# Chat de obra, integración pendiente
+La vista de demostración funciona dentro del frontend: canales, respuestas, hilos, sesión de invitado de muestra y @SENTRY con respuestas acotadas y enlaces a la documentación del canal. El estado vive en la pestaña: no hay invitaciones reales, mensajes compartidos, sincronización ni API de IA conectada. No se reutilizan capturas ni nombres de TRAMA.
+
+Antes de activar cuentas, confirmar cuál es el Workplace de la empresa. Workplace from Meta cerró en mayo de 2026: https://www.meta.com/workplace/. Si Workplace es la plataforma interna de TRAMA, pedir documentación del inicio de sesión, emisor, dominios y entorno de pruebas. No asumir protocolos o permisos. No publicar tokens ni pedirlos por chat.
+
+Producción: sesión del proveedor corporativo, membresías por obra y canal, invitaciones revocables, rol de invitado con acceso explícito, auditoría, retención y aislamiento verificado en el servidor. El bot se instala por canal con permisos mínimos; recuperación de documentos por permisos del solicitante, citas y negativas cuando no hay respaldo. Proveedor y credenciales solo en servidor, sin llamadas salientes ni herramientas autónomas por defecto. Acordar tratamiento de datos antes de conectar IA. Probar bloqueo de acceso entre obras y canales, revocación, aislamiento del bot y sincronización entre dos cuentas de prueba.

@@ -1,0 +1,73 @@
+{
+  "level": {
+    "measurable": true,
+    "x_pct": 0.0,
+    "y_pct": 0.0,
+    "side": "sin componente lateral fiable",
+    "fall_deg": null,
+    "height_m": 0.14,
+    "uncertainty_pct": 0.05,
+    "coverage": 1.0,
+    "status": "revisión humana"
+  },
+  "left": {
+    "measurable": true,
+    "x_pct": 1.9999999999999998,
+    "y_pct": 0.6000000000000004,
+    "side": "izquierda",
+    "fall_deg": 253.30075576600638,
+    "height_m": 0.14000000000000004,
+    "uncertainty_pct": 0.05000000000000741,
+    "coverage": 1.0,
+    "status": "revisar desviación"
+  },
+  "right": {
+    "measurable": true,
+    "x_pct": -1.9999999999999998,
+    "y_pct": 0.6000000000000001,
+    "side": "derecha",
+    "fall_deg": 106.69924423399362,
+    "height_m": 0.14,
+    "uncertainty_pct": 0.0500000000000037,
+    "coverage": 1.0,
+    "status": "revisar desviación"
+  },
+  "limit": {
+    "measurable": true,
+    "x_pct": 1.000000000000001,
+    "y_pct": 2.3496783589950423e-17,
+    "side": "izquierda",
+    "fall_deg": 270.0,
+    "height_m": 0.14,
+    "uncertainty_pct": 0.05,
+    "coverage": 1.0,
+    "status": "indeterminado en el límite"
+  },
+  "unscaled": {
+    "measurable": false,
+    "reason": "Falta calibración métrica, pose o referencia de obra."
+  },
+  "tilted": {
+    "measurable": false,
+    "reason": "Falta calibración métrica, pose o referencia de obra."
+  },
+  "occluded": {
+    "measurable": false,
+    "reason": "Cobertura o geometría insuficiente."
+  },
+  "unstable": {
+    "measurable": false,
+    "reason": "Plano inestable entre capturas."
+  },
+  "noisy": {
+    "measurable": true,
+    "x_pct": -2.0151126069773277,
+    "y_pct": -0.004022347600424383,
+    "side": "derecha",
+    "fall_deg": 89.88563257737707,
+    "height_m": 0.14002540566731772,
+    "uncertainty_pct": 0.18358075416207972,
+    "coverage": 0.8333333333333334,
+    "status": "revisar desviación"
+  }
+}

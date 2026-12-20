@@ -1,0 +1,64 @@
+<script src="/link.js"></script>
+<dialog id="pair" aria-labelledby="pairTitle">
+<form id="connect">
+<img src="/studio/mark.svg" width="38" alt="">
+<h1 id="pairTitle">Conectar a SENTRY</h1>
+<p>Usa un código de la PC para conectar este dispositivo. Cada código sirve una sola vez.</p>
+<label>Código de acceso<input id="code" required autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="XXXX XXXX XXXX XXXX"></label>
+<button>Conectar</button>
+<p id="pairError" role="status"></p>
+<small>Prueba compartida · Solo datos ficticios. Los cambios son visibles para los otros dispositivos vinculados.</small>
+<a href="/app/" target="_top">Usar la muestra sin sincronización</a>
+</form>
+</dialog>
+<style>
+#pair{color:#f6f4ee;background:#18181b;width:min(92vw,430px);padding:26px;border-radius:18px;border:1px solid #36363b}
+#pair::backdrop{background:#101011}
+#pair h1{font-size:28px;font-weight:500;letter-spacing:-.04em}
+#pair p,#pair small{color:#bbbcc4;font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none}
+#pair input,#pair button{display:block;border:1px solid #48484f;background:#101012;color:white;padding:14px;font-size:16px;border-radius:10px;width:100%;margin-top:10px}
+#pair input{letter-spacing:.08em}
+#pair button{background:#e6c28a;color:#181614;cursor:pointer}
+#pair #pairError{color:#ffb397}
+#pair a{color:#efd19b;white-space:normal;padding:0}
+</style>
+<script>
+const pairing=document.querySelector('#pair')
+const connect=document.querySelector('#connect')
+const pairError=document.querySelector('#pairError')
+const code=document.querySelector('#code')
+let connected=false
+pairing.oncancel=e=>e.preventDefault()
+function lock(){
+ connected=false
+ document.querySelector('iframe').removeAttribute('src')
+ if(!pairing.open)pairing.showModal()
+}
+async function enter(pin){
+ const submit=connect.querySelector('button')
+ submit.disabled=true
+ try{
+   const r=await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pin?{action:'pair',code:pin}:{action:'account'})})
+   if(!r.ok){
+     lock()
+     if(!pin&&location.hash==='#movil'&&r.status===403){
+       connect.querySelector('label').hidden=true
+       submit.hidden=true
+       connect.querySelector('p').textContent='Confirma el equipo en la aplicación de Windows.'
+       mobileJoin()
+       return
+     }
+     pairError.textContent=r.status===403?(pin?'Código no válido o ya utilizado.':''):r.status===409?'Otro equipo se conectó al mismo tiempo. Vuelve a intentar.':'No se pudo conectar. Intenta de nuevo.'
+     return
+   }
+   code.value=''
+   pairError.textContent=''
+   connected=true
+   pairing.close()
+   frame.src='/copias.html'
+   refresh()
+ }catch{lock();pairError.textContent='Sin conexión. Comprueba tu red y vuelve a abrir la app.'}
+ finally{submit.disabled=false}
+}
+connect.onsubmit=e=>{e.preventDefault();enter(code.value.toUpperCase().replace(/[ -]/g,''))}
+</script>

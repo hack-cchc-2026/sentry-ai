@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuenta · SENTRY</title>
+<style>
+body{color-scheme:dark;background:#101113;color:#f4f2ef;font:16px/1.55 system-ui;margin:0 auto;padding:clamp(16px,5vw,70px);max-width:760px}
+small,a{color:#efcf97}h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,46px);line-height:1.1}
+section,dialog{border:1px solid #414044;background:#1e1e20;border-radius:20px;padding:22px;margin-bottom:18px}
+button,a{display:inline-block;padding:12px 15px;border-radius:12px;border:1px solid #565358;background:#272729;color:#f4e5cb;font:inherit;cursor:pointer;text-decoration:none;margin:4px}
+button:first-child{background:#e7c58c;color:#161512}dialog::backdrop{background:#0009}
+p{color:#cececf} [hidden]{display:none}
+</style>
+<small>SENTRY · PRUEBA COMPARTIDA</small>
+<h1>Cuenta y equipo</h1>
+<section><h2 id="session" role="status">Consultando sesión…</h2>
+<p id="details"></p><div hidden id="actions">
+<button id="renew">Renovar sesión</button><button id="revoke">Revocar equipo de prueba</button>
+<a href="/planos.html">Abrir planos</a><a id="mobile" href="/mobile">Vista móvil</a></div></section>
+<section><h2>Prueba compartida</h2><p id="release"></p><p>Los datos ficticios de Norte se guardan en el servidor compartido. No ingreses información de obras reales.</p><p>Revocar desconecta solo este equipo. Para volver necesitas otro código de la PC.</p><a href="/app/" target="_top">Práctica sin conexión</a></section>
+<dialog><h2>Revocar acceso</h2><p>Se cerrará el acceso a la obra en este dispositivo.</p>
+<button id="cancel">Cancelar</button><button id="confirm">Revocar</button></dialog>
+<script>
+const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
+async function account(action){
+ el('actions').hidden=true
+ el('details').textContent=''
+ el('release').textContent=''
+ try{
+   const response=await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})})
+   if(response.status===403){el('session').textContent='Acceso revocado o sin permiso';return}
+   if(!response.ok)throw Error()
+   const state=await response.json()
+   if(!state.active){el('session').textContent='Equipo revocado';return}
+   el('session').textContent=state.actor+' · '+state.project
+   el('details').textContent='Equipo de prueba activo · Sesión '+state.generation
+   el('release').textContent='Versión '+state.version
+   el('mobile').hidden=!state.mobile
+   el('actions').hidden=false
+ }catch{el('session').textContent='Sin conexión'}
+}
+el('revoke').onclick=()=>dialog.showModal()
+el('cancel').onclick=()=>dialog.close()
+el('confirm').onclick=()=>{dialog.close();account('revoke')}
+el('renew').onclick=()=>account('renew')
+account('account')
+</script></html>

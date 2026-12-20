@@ -1,0 +1,17 @@
+header{height:48px;padding:0 18px;background:#151619}
+.brand span{margin:0;padding:0;border:0;font-size:13px;color:#ccc9c3;display:block}
+.actions button{min-height:36px;height:36px}
+.following :is(.actions,aside,#handle,#measure,#current){display:none!important}
+.following main{grid-template-columns:1fr;grid-template-rows:1fr}
+.following .brand span{color:#efd09b}
+@media(max-width:760px){
+ header{padding:0 10px}
+ html:not(.following) .brand{display:none}
+ .actions{width:100%;justify-content:flex-end}
+ .actions #redo{margin-right:auto}
+ main{grid-template-rows:minmax(242px,54%) minmax(0,1fr)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ header{height:41px}
+ main{grid-template-rows:minmax(0,1fr)}
+}

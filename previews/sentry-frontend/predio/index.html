@@ -1,0 +1,123 @@
+<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SENTRY · Revisión de predio</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;--bg:#101316;--card:#171e24;--line:#34444e;--ink:#edf5f7;--muted:#becbd1;--mark:#efc78d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-width:0}header{border-bottom:1px solid var(--line);padding:16px max(18px,calc((100% - 970px)/2));display:flex;align-items:center;gap:12px;color:var(--mark)}header b{letter-spacing:.13em}header span{font-size:12px;white-space:nowrap}main{max-width:1020px;padding:36px 20px 55px;margin:auto}h1{font-size:clamp(29px,5vw,50px);margin:8px 0;letter-spacing:-.045em}h2{font-size:20px;margin:0 0 12px}.sub,p,li{color:var(--muted);line-height:1.5}.eyebrow{font-size:12px;color:var(--mark);text-transform:uppercase;font-weight:700;letter-spacing:.14em}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 18px}.card{background:linear-gradient(145deg,var(--card),#161a1e);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.grid>.card{min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:#101518;padding:9px;min-height:44px}input,select{display:block;width:100%;margin-top:5px}input[type=file]{font-size:12px}button{cursor:pointer}button.run{background:#eacb96;color:#10181b;font-weight:700}button:hover{border-color:var(--mark)}:focus-visible{outline:2px solid var(--mark);outline-offset:2px}.chip{font-size:12px;color:var(--mark)}.results{list-style:none;padding:0}.results li{border-top:1px solid var(--line);padding:11px 0;display:grid;gap:4px}.results b{color:var(--ink)}a{color:var(--mark)}[hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr}main{padding-top:25px}.card{padding:15px}}@media(max-width:330px){.pair{grid-template-columns:1fr}}
+.mapwrap svg{width:100%;max-height:360px;display:block;border-radius:12px;border:1px solid var(--line);margin-bottom:12px}.layer-card{border:1px solid var(--line);border-radius:10px;padding:10px}.layer-card input[type=checkbox]{display:inline-block;width:18px;height:18px;min-height:0;vertical-align:middle;margin:0 8px 0 0}.layer-card input[type=color]{padding:5px}.layer-card input[type=range]{padding:0}.mapwrap.armed svg{cursor:crosshair}.back-home{display:inline-flex;align-items:center;min-height:44px;margin:4px max(16px,calc((100% - 980px)/2));padding:5px 8px;color:#e9c98d;font:14px system-ui;text-decoration:none}.back-home:focus-visible{outline:2px solid #e9c98d}.study{margin:19px 0 0;padding-top:15px;border-top:1px solid var(--line)}.study h3{margin:0}.study button{margin:10px 5px 3px 0}.study a{display:inline-flex;align-items:center;min-height:44px}.study table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;margin-top:8px}.study td,.study th{padding:7px 3px;border-bottom:1px solid var(--line)}#sun-plot{display:block;width:100%;max-height:165px;background:#151e27;border-radius:8px;margin-bottom:10px}#sun-metric{color:#f3dfba;font-weight:650}#sun-scrub{accent-color:#e8ba73;padding:0}#sun-seasons{margin:7px 0}#sun-seasons button{margin:0}#sun-compare{margin:8px 0 13px}summary{color:#ead4a8;cursor:pointer;min-height:37px;padding:8px 0}</style><script defer src="solar-study.js"></script>
+<body><a class="back-home" href="../index.html">← Volver al inicio</a><header><b>SENTRY</b><span> / Revisión de predio</span></header><main><p class="eyebrow">Anteproyecto · Chile</p><h1>Compara el plano con el CIP.</h1><p class="sub">Una revisión preliminar con la fuente a la vista. Esta prueba no consulta un catastro, no lee la geometría del plano y no concede permisos.</p>
+<div class="toolbar"><button id="fixture" type="button">Cargar un caso ficticio</button><button id="clear" type="button">Limpiar caso</button></div>
+<form id="case"><section class="card"><h2>1. Identifica el predio</h2><div class="pair"><label>Dirección<input id="address" maxlength="150" placeholder="Calle y número"></label><label>Comuna<input id="commune" maxlength="80" placeholder="Comuna"></label><label>Rol de avalúo<input id="rol" maxlength="30" placeholder="Manzana-predio"></label><label>Tipo de revisión<select id="mode"><option value="new">Obra nueva o ampliación proyectada</option><option value="existing">Ampliación ya construida</option></select></label></div></section>
+<div class="grid"><section class="card"><h2>2. CIP de la DOM</h2><p class="sub">Adjunta el PDF y transcribe solo los parámetros que figuren para ese predio. Déjalos en blanco si faltan.</p><label>PDF oficial (referencia local)<input id="cip" type="file" accept="application/pdf,.pdf"></label><div class="pair"><label>Folio<input id="folio" maxlength="35"></label><label>Fecha de emisión<input id="date" type="date"></label></div><label>Página o cuadro de la fuente<input id="ref" maxlength="80" placeholder="Ej. p. 2, cuadro de normas"></label><div class="pair"><label>Altura máxima (m)<input id="heightLimit" type="number" min="0.01" max="1000" step=".01"></label><label>Ocupación máxima (%)<input id="coverLimit" type="number" min="0" max="100" step=".01"></label><label>Antejardín mínimo (m)<input id="frontLimit" type="number" min="0" max="1000" step=".01"></label></div></section>
+<section class="card"><h2>3. Plano del proyecto</h2><p class="sub">Adjunta PDF o DXF como referencia. Ingresa las cotas o superficies revisadas por el equipo de proyecto.</p><label>Plano (referencia local)<input id="plan" type="file" accept=".pdf,.dxf"></label><div class="pair"><label>Altura proyectada (m)<input id="height" type="number" min="0" max="1000" step=".01"></label><label>Superficie del predio (m²)<input id="lot" type="number" min=".01" max="100000000" step=".01"></label><label>Huella computable (m²)<input id="foot" type="number" min="0" max="100000000" step=".01"></label><label>Antejardín proyectado (m)<input id="front" type="number" min="0" max="1000" step=".01"></label></div></section></div>
+<button type="submit" class="run">Comparar y ver alternativas</button></form>
+<section class="card" style="margin-top:18px" id="results" hidden aria-live="polite"><b class="chip" id="scope"></b><h2 id="result-title" tabindex="-1">Controles preliminares</h2><p id="trace"></p><ul class="results" id="items"></ul><p id="route"></p><p>Falta revisar rasantes, adosamiento, afectaciones, uso de suelo y cualquier condición especial. Confirma el expediente con un arquitecto y la DOM antes de decidir.</p></section>
+<section class="card" id="sol"><h2>Sol y sombra</h2><p>Define qué quieres aprovechar según cómo usas cada espacio. Después podrás comparar orientaciones con el terreno y las sombras reales.</p>
+<details><summary style="cursor:pointer;color:#efc78d;padding:8px 0">Definir preferencias por espacio</summary>
+<form id="solar-form"><div class="pair">
+<label>Living por la mañana<select id="living-am"><option>Sol directo</option><option>Sombra</option><option>Sin preferencia</option></select></label>
+<label>Living por la tarde<select id="living-pm"><option>Sombra</option><option>Sol directo</option><option>Sin preferencia</option></select></label>
+<label>Piezas por la mañana<select id="bed-am"><option>Sombra</option><option>Sol directo</option><option>Sin preferencia</option></select></label>
+<label>Piezas por la tarde<select id="bed-pm"><option>Sol directo</option><option>Sombra</option><option>Sin preferencia</option></select></label>
+<label>Piscina por la mañana<select id="pool-am"><option>Sol sobre el agua</option><option>Sombra sobre el agua</option><option>Sin preferencia</option></select></label>
+<label>Piscina por la tarde<select id="pool-pm"><option>Sombra para bañarse</option><option>Sol directo</option><option>Sin preferencia</option></select></label>
+<label>Prioridad principal<select id="solar-goal"><option>Aprovechar el sol de la mañana</option><option>Priorizar sombra durante el uso</option><option>Comparar equilibrio según estación</option></select></label>
+<label>Acceso de referencia<select id="solar-entry"><option>Norte</option><option>Este</option><option>Sur</option><option>Oeste</option><option>Sin confirmar</option></select></label>
+</div><button class="run" type="submit">Ver el programa solar</button></form><div id="solar-summary" hidden aria-live="polite"><h3>Objetivos para comparar alternativas</h3><ul id="solar-targets"></ul><p>Compara dos implantaciones en el mismo predio: eje largo este–oeste frente a norte–sur, con una alternativa de distribución de piezas. Evalúa por horario de uso, verano e invierno, con norte real, pendientes y obstáculos. En piscina, el sol sobre el agua y la sombra en la zona de baño son criterios distintos. El agua no alcanza una temperatura garantizada solo por el sol de la mañana.</p></div>
+</details><div id="solar-study" class="study">
+<h3>Estudio solar por hora</h3><p>Empieza con un día de muestra o carga una serie horaria PVGIS del predio. La dirección del expediente no identifica automáticamente la ubicación de la serie.</p>
+<div class="pair"><label>Serie PVGIS en JSON<input id="pvgis-file" type="file" accept=".json,application/json"></label><div><button type="button" id="sun-sample">Ver muestra por estaciones</button> <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/hourly-radiation_en">Ayuda de PVGIS</a></div></div>
+<p id="sun-state" role="status">Sin serie cargada.</p><div id="sun-data" hidden>
+<div class="pair"><label>Fecha (hora local Chile continental)<select id="sun-date"></select></label><label>Hora de lectura<select id="sun-hour"></select></label></div>
+<div class="toolbar" id="sun-seasons" aria-label="Fechas de referencia en Chile"><button type="button" data-season="03-20">Marzo</button><button type="button" data-season="06-21">Invierno</button><button type="button" data-season="09-22">Septiembre</button><button type="button" data-season="12-21">Verano</button></div><p id="sun-season-note" role="status"></p>
+<label>Recorre el día<input id="sun-scrub" type="range" min="0" max="23" value="0" step="1"></label>
+<p id="sun-metric" aria-live="polite"></p>
+<details id="sun-compare"><summary>Comparar otra fecha a la misma hora</summary><label>Fecha B<select id="sun-date-b"></select></label><p id="sun-result-b" role="status"></p></details>
+<svg id="sun-plot" viewBox="0 0 480 105" role="img" aria-label="Gráfico de irradiancia por hora"></svg>
+<details><summary>Ver tabla horaria</summary><table id="sun-table"><thead><tr><th scope="col">Hora local</th><th scope="col">Irradiancia</th><th scope="col">Elevación</th></tr></thead><tbody></tbody></table></details>
+</div><details><summary>Qué falta para ver sombras 3D</summary><p>Vista aérea con edificios, árboles y relieve; cámara desde un piso o ventana; alternativas con edificios y obstáculos editables; y mapas de horas de sol en techo, fachada o terreno. Los modelos importados necesitan escala, norte y ubicación verificados.</p></details><p>No es un análisis de sombras de edificios ni una predicción térmica. Los datos históricos describen la superficie indicada por la fuente; no miden cuánto sol entra a cada recinto. El azimut depende de disponer de una fuente compatible.</p>
+</div></section><section class="card" id="map"><h2>Capas para planificar la obra</h2><p>Mapa esquemático de muestra, sin ubicación real. Marca zonas en el plano, combina capas y ajusta su color y opacidad.</p>
+<div class="mapwrap"><svg id="diagram" viewBox="0 0 500 300" role="img" aria-label="Plano esquemático sobre un mapa ficticio con sectores, vías, edificios y marcas">
+<defs><pattern id="blockgrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#263440" stroke-width="1"/></pattern></defs><rect width="500" height="300" fill="#121a21"/><rect width="500" height="300" fill="url(#blockgrid)"/>
+<g id="layer-sector" fill="#3f9bc8" opacity=".40"><path d="M26 35H209V129H26Z"/><path d="M273 161H461V269H273Z"/></g>
+<g id="layer-traffic" opacity=".80" stroke="#f3a13a" stroke-width="13" stroke-linecap="round" fill="none"><path d="M20 147H480"/><path d="M229 20V275"/></g>
+<g id="layer-levels" opacity=".80" fill="#af91ee"><rect x="66" y="66" width="48" height="33" rx="3"/><rect x="342" y="190" width="43" height="33" rx="3"/><rect x="402" y="218" width="35" height="23" rx="3"/></g>
+<g id="layer-plan" stroke="#7ae3db" opacity=".92" fill="none" stroke-width="3"><path d="M289 31H443V120H289Z"/><path d="M311 47H418V105H311Z M311 73H418 M358 47V73 M381 73V105"/></g>
+<g id="marks" stroke="#f8f1c5" fill="#1d2023" stroke-width="2"></g></svg>
+<div><button id="pin" type="button" aria-pressed="false">Marcar plano</button> <button id="pins-clear" type="button">Borrar marcas</button><p id="pin-status" role="status">Las marcas no se guardan al cerrar la página.</p></div></div><div id="layers" class="grid"></div>
+<p>En producción: tráfico por fuente y hora, edificios por pisos confirmados o estimados, e ingresos solo a escala agregada publicable, nunca por vivienda. Los edificios dibujados no acreditan pisos existentes.</p></section><section class="card" style="margin-top:17px"><h2>Terreno web y vista en obra</h2><p><a href="sandbox.html">Abrir Sandbox 3D · editor de escena</a></p><p>Dos vistas previstas: explorar un recorte 3D y superponer el diseño con el teléfono usando referencias verificadas. Un cuadrado del mapa no define el deslinde del terreno.</p><a href="https://topoexport.com/">TopoExport · referencia de flujo</a> · <a href="https://www.minvu.gob.cl/preguntas-frecuentes/urbanismo-y-construccion/como-se-puede-obtener-un-plano-regulador/">MINVU · plan regulador</a></section></main>
+<script>
+const sendToScene=document.createElement('button');
+sendToScene.id='to-scene';sendToScene.type='button';sendToScene.hidden=true;
+sendToScene.textContent='Guardar referencia CIP y abrir escena A/B';
+document.getElementById('results').append(sendToScene);
+document.getElementById('case').addEventListener('input',()=>{sendToScene.hidden=true});
+const $=id=>document.getElementById(id),form=$('case');let demo=false;
+const named={address:'Pasaje de Ejemplo 100 (ficticio)',commune:'Comuna de ejemplo',rol:'0000-00',folio:'CIP-FICTICIO',date:'2026-12-01',ref:'Ficha de ejemplo, sección 2',heightLimit:'7',coverLimit:'50',frontLimit:'3',height:'7.4',lot:'300',foot:'165',front:'3.2'};
+$('fixture').onclick=()=>{form.reset();Object.entries(named).forEach(([k,v])=>$(k).value=v);demo=true;$('mode').value='existing';form.requestSubmit()};
+$('clear').onclick=()=>{form.reset();demo=false;$('results').hidden=true;$('address').focus()};
+['cip','plan','address','commune','rol','folio','date','ref'].forEach(k=>$(k).addEventListener('change',()=>{if(demo){demo=false;$('results').hidden=true}}));
+function val(id){const n=$(id).valueAsNumber;return Number.isFinite(n)?n:null}
+const fmt=n=>new Intl.NumberFormat('es-CL',{maximumFractionDigits:3}).format(n);
+function row(title,body){const li=document.createElement('li'),b=document.createElement('b');b.textContent=title;li.append(b,document.createTextNode(body));$('items').append(li)}
+form.addEventListener('submit',e=>{
+ e.preventDefault();$('results').hidden=false;$('items').replaceChildren();
+ const evidence=demo||(['address','commune','rol','folio','date','ref'].every(k=>$(k).value.trim())&&['cip','plan'].every(k=>$(k).files.length===1)&&/\.pdf$/i.test($('cip').files[0].name)&&/\.(pdf|dxf)$/i.test($('plan').files[0].name));
+ $('scope').textContent=demo?'DATOS FICTICIOS':evidence?'ENTRADAS TRANSCRITAS · SIN VERIFICACIÓN DOCUMENTAL':'FALTA EVIDENCIA DEL PREDIO';
+ $('trace').textContent=evidence?['Predio: '+$('rol').value,'CIP: '+$('folio').value+' ('+$('date').value+')', $('ref').value].join(' · '):'Completa dirección, comuna, rol, folio, fecha y referencia; adjunta el CIP PDF y el plano PDF o DXF.';
+ if(evidence){
+  const lot=val('lot'),foot=val('foot'),cover=lot>0&&foot!==null?100*foot/lot:null;
+  function check(title,actual,limit,unit,minimum,proposal){
+   if(actual===null||limit===null){row(title+' · Sin datos','Completa el valor de la fuente y el del plano.');return}
+   const gap=minimum?limit-actual:actual-limit, numericCaution=Math.abs(gap)<1e-8;
+   row(title+' · '+(numericCaution?'En el límite':gap>0?'Fuera del parámetro':'Dentro del parámetro'),fmt(actual)+' '+unit+' frente a '+fmt(limit)+' '+unit+'. '+(gap>1e-8?proposal(gap):numericCaution?'Verifica precisión y criterio de medición.':'Comparación de este parámetro, no aprobación del proyecto.'));
+  }
+  check('Altura',val('height'),val('heightLimit'),'m',false,n=>'Evalúa reducir '+fmt(n)+' m o revisar la sección y su referencia.');
+  check('Ocupación',cover,val('coverLimit'),'%',false,n=>'Evalúa reducir la huella computable en '+fmt(n*lot/100)+' m² y volver a calcular.');
+  check('Antejardín',val('front'),val('frontLimit'),'m',true,n=>'Evalúa desplazar el volumen '+fmt(n)+' m, verificando todos los demás deslindes.');
+ }else row('Comparación pendiente','No se deducen condiciones de una dirección ni del mapa.');
+ $('route').textContent=$('mode').value==='existing'?'Ampliación existente: revisar permiso original, recepción, levantamiento y antigüedad. La vía de regularización se confirma caso a caso; pasar estos tres controles no determina elegibilidad.':'Obra proyectada: valida las alternativas y las exigencias restantes antes de preparar el ingreso a la DOM.';
+ $('result-title').focus();
+ const send=$('to-scene');
+ send.hidden=!evidence||location.origin!=='http://127.0.0.1:8197';
+ send.onclick=async()=>{
+   send.disabled=true;
+   try{
+     async function api(data){
+       const response=await fetch('/api/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+       if(!response.ok)throw Error();
+       return response.json();
+     }
+     const prior=await api({action:'design'});
+     const parcel={rol:$('rol').value,folio:$('folio').value,date:$('date').value,ref:$('ref').value,source:demo?'fictional':'transcribed'};
+     if(prior.current!==prior.revision||JSON.stringify(prior.parcel)!==JSON.stringify(parcel)){
+       await api({action:'parcel',version:prior.version,revision:prior.current,parcel});
+     }
+     location.href='sandbox.html';
+   }catch{send.textContent='No se pudo guardar el predio. Reintentar';send.disabled=false}
+ };
+});
+const layers=[
+ ['sector','Ingresos por sector · solo agregado','#3f9bc8',40,'fill'],
+ ['traffic','Tramos de alta congestión','#f3a13a',80,'stroke'],
+ ['levels','Edificios de 3 pisos','#af91ee',80,'fill'],
+ ['plan','Plano sobre el mapa','#7ae3db',92,'stroke']
+];
+for(const [id,name,color,opacity,paint] of layers){
+ const panel=document.createElement('div');panel.className='layer-card';
+ panel.innerHTML='<label><input type="checkbox" checked>'+name+'</label><div class="pair"><label>Color<input type="color" value="'+color+'"></label><label>Opacidad <output>'+opacity+'%</output><input type="range" min="0" max="100" value="'+opacity+'"></label></div>';
+ const [check,picker,range]=panel.querySelectorAll('input'),group=$('layer-'+id);
+ for(const [input,tag] of [[check,'Mostrar'],[picker,'Color'],[range,'Opacidad']])input.setAttribute('aria-label',tag+' · '+name);
+ check.onchange=()=>group.style.display=check.checked?'':'none';
+ picker.oninput=()=>group.setAttribute(paint,picker.value);
+ range.oninput=()=>{group.setAttribute('opacity',range.value/100);panel.querySelector('output').textContent=range.value+'%'};
+ $('layers').append(panel);
+}
+let marking=false;
+$('pin').onclick=()=>{marking=!marking;$('pin').setAttribute('aria-pressed',String(marking));document.querySelector('.mapwrap').classList.toggle('armed',marking);$('pin-status').textContent=marking?'Pulsa el plano donde quieras agregar una marca.':'Modo de marcado desactivado.'};
+$('diagram').onclick=e=>{
+ if(!marking||$('marks').children.length>=50)return;
+ const p=$('diagram').createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform($('diagram').getScreenCTM().inverse());
+ if(q.x<0||q.y<0||q.x>500||q.y>300)return;
+ const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('cx',q.x);circle.setAttribute('cy',q.y);circle.setAttribute('r','5');$('marks').append(circle);$('pin-status').textContent='Marcas en el plano: '+$('marks').children.length;
+};
+$('pins-clear').onclick=()=>{$('marks').replaceChildren();$('pin-status').textContent='Marcas borradas.'};
+$('solar-form').addEventListener('submit',e=>{e.preventDefault();const groups=[['Prioridad','solar-goal'],['Acceso de referencia','solar-entry'],['Living de mañana','living-am'],['Living de tarde','living-pm'],['Piezas de mañana','bed-am'],['Piezas de tarde','bed-pm'],['Piscina de mañana','pool-am'],['Piscina de tarde','pool-pm']];$('solar-targets').replaceChildren(...groups.map(([label,id])=>Object.assign(document.createElement('li'),{textContent:label+': '+$(id).value})));$('solar-summary').hidden=false;});
+if(location.hash==='#sol') document.querySelector('#sol details').open=true;</script></html>

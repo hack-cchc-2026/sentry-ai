@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101012">
+<title>SENTRY · Costanera Center</title>
+<link rel="icon" href="studio/mark.svg">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark;background:#101012;color:#f7f6f3;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0}
+header,main,footer{width:min(1600px,92%);margin:auto}
+header,footer,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:75px;border-bottom:1px solid #343437}
+.brand{font-size:14px;font-weight:660;letter-spacing:.22em;gap:12px}
+.brand img{width:32px}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:transparent;border:0}
+button:focus-visible,a:focus-visible{outline:2px solid #f1cf94;outline-offset:4px}
+header button{font-size:14px;color:#d4d3d0;padding:12px 0}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:5vw;align-items:center;min-height:calc(100svh - 138px);padding:32px 0}
+article{position:relative;align-self:stretch;min-height:430px;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:3%}
+#city{position:absolute;inset:0 -2% 0 22%;z-index:-1;overflow:hidden}
+#city img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.75)}
+#city:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101012 0%,#101012bf 25%,transparent 75%),linear-gradient(90deg,#101012 0%,#10101230 42%,transparent 72%,#101012 100%)}
+small{color:#ebc997;text-transform:uppercase;font-size:12px;font-weight:550;letter-spacing:.17em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(56px,7.3vw,118px);line-height:.98;font-weight:560;letter-spacing:-.064em;margin:16px 0 18px;text-shadow:0 1px 24px #16161655}
+h2{font-size:clamp(24px,2.3vw,40px);font-weight:540;line-height:1.13;letter-spacing:-.035em}
+p,footer{color:#c7c6ca}
+.actions{justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:24px}
+.actions>*{padding:12px 18px;border-radius:9px;border:1px solid #515155;font-size:15px;font-weight:520}
+.primary{background:#e9c993;color:#181410;border-color:#e9c993}
+aside{display:grid;gap:16px;text-align:center;justify-items:center;padding-block:10px}
+aside p{max-width:38ch;text-wrap:balance;line-height:1.45}
+#scan{width:min(100%,52vh,480px);padding:0;display:block}
+#scan img{width:100%;display:block}
+footer{min-height:63px;border-top:1px solid #343437;font-size:13px;padding:12px 0;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:4px}
+#overlay{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;background:#101012;z-index:2}
+#overlay button{justify-self:start;margin:5px 16px;padding:9px;font-size:15px;color:#e9c993}
+iframe{width:100%;height:100%;border:0}
+body.zoom #scan{position:fixed;inset:0;width:auto;background:#101012;display:grid;place-items:center;z-index:1}
+body.zoom #scan img{width:min(88vw,88svh)}
+body.zoom{overflow:hidden}
+@media(min-width:751px) and (max-height:740px){main{padding:12px 0}aside{gap:12px}header{min-height:66px}}
+@media(max-width:750px){
+ header{min-height:58px}
+ header button{font-size:13px}
+ #city{inset:0}
+ main{display:flex;flex-direction:column;align-items:stretch;padding:12px 0 30px;gap:30px}
+ article{min-height:415px}
+ h1{font-size:clamp(49px,14vw,70px)}
+ small{font-size:10px}
+ article p,.actions>*{font-size:14px}
+ .actions>*{padding:11px 14px}
+ #scan{display:none}
+ #mobile{display:inline-block;padding:12px 16px;border-radius:9px}
+ aside{border-top:1px solid #37373a;padding-top:26px}
+ #scanTip{display:none}
+}
+@media(min-width:751px){#mobile{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="studio/mark.svg" alt="">SENTRY</div><button id="screen">Pantalla completa ↗</button></header>
+<main>
+<article>
+ <div id="city"><img src="Santiago.png" alt="Gran Torre Santiago y el paisaje de Santiago reconstruidos en 3D"></div>
+ <small>Providencia · Santiago de Chile</small>
+ <h1>Costanera<br>Center</h1>
+ <p>Gran Torre Santiago · 300 m<br>Reconstrucción aproximada</p>
+ <div class="actions"><button id="model" class="primary">Explorar en 3D</button><button id="milestones">Ver hitos</button></div>
+</article>
+<aside>
+ <h2>La torre en tu espacio</h2>
+ <button id="scan" aria-label="Ampliar o reducir el código QR"><img src="maqueta.svg" alt="QR para abrir directamente la maqueta pública de SENTRY"></button>
+ <p id="scanTip">Escanea una vez y toca <strong>Colocar en mi espacio</strong>. Apunta a una mesa iluminada.</p>
+ <a id="mobile" class="primary" href="https://sentry-estudio-obra.vercel.app/obra?panel=qr&amp;place=1">Abrir maqueta</a>
+</aside>
+</main>
+<footer><span>Maqueta fija · Torre a escala 1:1400 · Entorno aproximado</span><a href="fuentes.txt">© OpenStreetMap · Terrain Tiles / USGS</a></footer>
+<div id="overlay" hidden><button id="back">← Volver a la maqueta</button></div>
+<script>
+const byId=s=>document.getElementById(s)
+const overlay=byId('overlay')
+function openPanel(id,title,src){
+ overlay.querySelectorAll('iframe').forEach(f=>f.hidden=f.id!==id)
+ if(!byId(id)){
+  const frame=document.createElement('iframe')
+  frame.id=id
+  frame.title=title
+  frame.src=src
+  overlay.append(frame)
+ }
+ overlay.hidden=false
+ byId('back').focus()
+}
+byId('model').onclick=()=>openPanel('edit','Estudio local de Costanera Center','editor.html')
+byId('milestones').onclick=()=>openPanel('times','Hitos históricos de la Gran Torre Santiago','hitos.html?panel=avance')
+byId('back').onclick=()=>{overlay.hidden=true;byId('model').focus()}
+byId('scan').onclick=()=>document.body.classList.toggle('zoom')
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  document.body.classList.remove('zoom')
+  if(!overlay.hidden)byId('back').click()
+ }
+})
+byId('screen').hidden=!document.fullscreenEnabled
+byId('screen').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen()
+ else await document.documentElement.requestFullscreen()
+}
+document.addEventListener('fullscreenchange',()=>byId('screen').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa ↗')
+</script>
+</body>
+</html>

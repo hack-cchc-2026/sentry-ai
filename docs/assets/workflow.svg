@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="346" viewBox="0 0 1240 346" role="img" aria-labelledby="title description">
+<title id="title">SENTRY-AI: del QR a la revisión interna</title><desc id="description">Abrir QR de plano, comparar la revisión, si el plano está obsoleto pausar el flujo y registrar evidencia; el encargado revisa antes de reanudar el flujo digital.</desc>
+<rect x="1" y="1" width="1238" height="344" rx="27" fill="#F2F7F8" stroke="#C9DAE0" stroke-width="2"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',sans-serif" fill="#10283B">
+<text x="35" y="44" font-size="13" font-weight="700" letter-spacing="3" fill="#244C60">SENTRY-AI · CONTROL DE PLANOS</text>
+<text x="35" y="84" font-size="31" font-weight="750">Del QR a la revisión interna</text>
+<g fill="#FFF" stroke="#C8DBE2"><rect x="35" y="115" width="266" height="162" rx="19"/><rect x="336" y="115" width="266" height="162" rx="19"/><rect x="637" y="115" width="266" height="162" rx="19"/><rect x="938" y="115" width="266" height="162" rx="19"/></g>
+<g fill="#E1EFF3"><rect x="52" y="131" width="42" height="42" rx="12"/><rect x="353" y="131" width="42" height="42" rx="12"/><rect x="955" y="131" width="42" height="42" rx="12"/></g><rect x="654" y="131" width="42" height="42" rx="12" fill="#FBECD6"/>
+<g fill="none" stroke="#12566B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M63 143h7v7h-7zM76 143h7v7h-7zM63 156h7v7h-7zM76 156h3v3h4v4h-7z"/>
+<path d="M366 143h16v20h-16z M369 148h10m-10 5h10m-10 5h7"/>
+<path d="M965 145h21v16h-9l-5 4v-4h-7z M970 153l3 3 6-7"/>
+</g><path d="M675 140l12 22h-24zM675 148v6m0 3v1" fill="none" stroke="#8B4908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#426F80" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M309 198h18m-6-6 6 6-6 6M610 198h18m-6-6 6 6-6 6M911 198h18m-6-6 6 6-6 6"/></g>
+<g font-size="20" font-weight="750"><text x="52" y="208">01 · Abre el QR</text><text x="353" y="208">02 · Compara el plano</text><text x="654" y="208">03 · Pausa y evidencia</text><text x="955" y="208">04 · Revisión interna</text></g>
+<g fill="#294B5D" font-size="15"><text x="52" y="233">Identifica el plano y la revisión.</text><text x="353" y="233">Contrasta con la versión vigente.</text><text x="654" y="233">Si está obsoleto, el flujo se pausa.</text><text x="955" y="233">El encargado registra su decisión.</text><text x="654" y="254">La alerta muestra el contexto.</text><text x="955" y="254">El acuse por sí solo no reanuda.</text></g>
+<text x="35" y="316" fill="#37576A" font-size="14">Flujo digital de demostración con datos sintéticos. No autoriza trabajos en obra.</text>
+</g></svg>
